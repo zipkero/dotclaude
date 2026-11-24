@@ -16,7 +16,7 @@ Phased mode에서는:
 3. 이미 목적과 검증 조건이 만족되면 코드를 고치지 않고 그렇다고 적는다.
 
 ## 범위 원칙
-Per-Request에서는 아래의 design.md를 요청 내용이나 `docs/design.md`로, '지켜야 할 결정'을 `docs/design.md`의 책임 경계·의존 방향·불변 조건으로 바꿔 읽는다.
+Per-Request에서는 아래의 design.md를 요청 내용이나 `docs/design.md`로, '지켜야 할 결정'을 `docs/design.md`의 책임 경계·의존 방향·외부 계약·불변 조건으로 바꿔 읽는다.
 아래에서 멈출 때 Phased는 `blocked`로 알린다.
 - design.md가 정하지 않은 외부 계약을 만들거나 바꿔야 하거나, design.md의 지켜야 할 결정을 바꾸거나 §5의 정해지지 않은 Decision Point를 정해야 하면 코드를 쓰기 전에 멈추고 묻는다.
 - 범위 안에서 리팩터링하더라도 외부 계약과 다른 모듈의 동작은 바꾸지 않는다.
@@ -56,3 +56,4 @@ main이 하는 일이다.
 - Phased에서는 결과를 받으면 대상 Task 참조 아래에 `- 진행: <yyyy-MM-dd> <completed|blocked> — <`git status`로 본 `features/<feature-dir>/` 밖 변경 파일 중 위임 전에 그대로 두기로 한 것을 뺀 전체>; <접근 이탈이나 막힌 이유 한 줄>`을 쓰거나 고친다.
 - `completed`면 같은 턴에 `verify`를 부르고(사용자가 빼 달라고 했으면 권하기만 한다), `blocked`면 막힌 이유와 선택지를 사용자에게 묻는다.
 - verify 뒤 기록은 `~/.claude/skills/verify/SKILL.md` §verify 후처리를 따른다.
+- Per-Request에서 사용자가 `docs/design.md`의 결정을 바꾸거나 여러 feature가 지킬 새 결정을 확정했으면, 같은 변경에서 `docs/design.md`를 고친다.
