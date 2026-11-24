@@ -51,6 +51,6 @@ Claude Code 개인 설정 저장소.
 ## 기계별 설정
 `settings.json`과 토큰은 추적하지 않으므로, 새 기계에서 아래를 한 번 한다.
 - `settings.json`에 `"outputStyle": "Concise"`를 둔다.
-- `settings.json`에 `"attribution": {"commit": ""}`를 둔다. 하네스가 커밋에 `Co-Authored-By`를 넣으라고 지시하는 것을 끈다(`commit-push` §메시지 템플릿).
+- `settings.json`에 `"attribution": {"commit": ""}`를 둔다. 이 설정이 있으면 하네스가 커밋 메시지에 `Co-Authored-By` 줄을 넣으라고 지시하지 않는다(`commit-push` §메시지 템플릿).
 - 모든 세션에 걸 hook이 있으면 `settings.json`에 등록한다(`rules/claude-config-authoring.md`).
 - `config-review` 측정을 돌릴 기계는 `claude setup-token`으로 받은 토큰을 `~/.config/claude/review-token`에 저장한다.

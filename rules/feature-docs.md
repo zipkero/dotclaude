@@ -19,8 +19,8 @@ spec.md·design.md의 `## 승인 전 확인`은 사용자 판단이 필요한 �
 - 사용자가 보류하면 `- (보류) <질문>. 관련 본문: §N`으로 남긴다.
 
 ## 작성 후 검토
-`/spec-init`·`/design-init`·`/implement-init`이 문서를 쓰거나 다시 쓰면, main은 아래를 한다.
-1. doc-reviewer agent에 `<feature-dir>`, 대상 문서, 그 문서를 쓴 command 경로를 넘기고, 대화 내용은 넘기지 않는다.
+`/spec-init`·`/design-init`·`/implement-init`이 문서를 쓰거나 다시 쓰거나, 다음 단계 문서가 근거로 삼는 spec.md·design.md 내용을 main이 직접 고치면, main은 아래를 한다.
+1. doc-reviewer agent에 `<feature-dir>`, 대상 문서, 그 문서를 쓰는 command 경로를 넘기고, 대화 내용은 넘기지 않는다.
 2. main은 문서가 이번 대화에서 사용자가 확정한 내용·요청 의도와 어긋나는지 직접 보고, 지적마다 doc-reviewer 출력의 값 중 하나로 `수정 소유 단계`를 붙인다.
 3. doc-reviewer와 main이 낸 지적의 `수정 소유 단계`가 모두 대상 문서의 command이면 작성자가 고치고, doc-reviewer의 남은 지적은 넘기지 않는다.
    - spec.md는 main이 고치고, design.md·implement.md는 같은 analyzer에 지적을 넘겨 이어서 맡기며, 이어 갈 수 없으면 새 analyzer에 문서 경로와 지적을 넘긴다.
@@ -32,10 +32,10 @@ spec.md·design.md의 `## 승인 전 확인`은 사용자 판단이 필요한 �
 5. doc-reviewer가 `pass`이고 main의 지적도 없으면 doc-reviewer의 남은 지적을 사용자에게 알리고 그 command의 남은 절차를 한다.
 
 ## 재작성 시 승인 취소
-`/spec-init`·`/design-init`·`/implement-init`으로 기존 문서를 다시 쓸 때, implement.md에 `[x]` Task가 있으면 `[ ]`로 되돌아갈 수 있는 Task를 알리고 먼저 묻는다.
-다시 쓰면 main이 아래를 한다.
+`/spec-init`·`/design-init`·`/implement-init`으로 기존 문서를 다시 쓰거나, 다음 단계 문서가 근거로 삼는 spec.md·design.md 내용을 main이 직접 고칠 때, implement.md에 `[x]` Task가 있으면 `[ ]`로 되돌아갈 수 있는 Task를 알리고 먼저 묻는다.
+다시 쓰거나 고치면 main이 아래를 한다.
 - 뜻이 바뀐 `SPEC §5.N`·`DESIGN §N`을 참조하거나 목적·검증 조건이 바뀐 Task와, 그 Task에 의존하는 뒤쪽 Task를 `[ ]`로 되돌리고 `승인 근거`를 지운다.
 - 영향 범위를 알 수 없으면 모두 되돌린다.
-- Task를 하나라도 되돌리면 README의 `IMPLEMENT`를 `[ ]`로 되돌리고, `/spec-init` 재작성이면 `DESIGN`을 `[ ]`로 되돌린다.
+- Task를 하나라도 되돌리면 README의 `IMPLEMENT`를 `[ ]`로 되돌리고, spec.md를 다시 쓰거나 main이 직접 고쳤으면 `DESIGN`을 `[ ]`로 되돌린다.
 - 다시 쓰는 문서보다 뒤 단계인 design.md·implement.md는 지우지 않고, Task의 내용·ID·순서는 `/implement-init` 재작성이 아니면 그대로 둔다.
-- 작업 히스토리에 `- <yyyy-MM-dd>: <SPEC|DESIGN|IMPLEMENT> 재작성`과 되돌리거나 지운 Task를 적는다.
+- 작업 히스토리에 `- <yyyy-MM-dd>: <SPEC|DESIGN|IMPLEMENT> <재작성|수정>`(command로 다시 썼으면 `재작성`, main이 직접 고쳤으면 `수정`)과 되돌리거나 지운 Task를 적는다.

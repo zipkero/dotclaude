@@ -22,7 +22,7 @@ description: >-
 - 이번에 직접 읽은 코드, 직접 돌린 명령, `사용자 확인`으로 출처를 밝힌 사용자의 확인 결과만 근거로 쓴다.
 - 실행 결과의 수치와 판정 문구는 출력 줄을 그대로 인용한다.
 - 판정에 쓰는 외부 호출의 응답은 자르지 않고, 판정 한 번마다 폴더 하나에 저장한다.
-  - 폴더: main checkout 루트의 `.evidence/<feature-dir>/task-<nnn>/<yyyyMMdd-HHmmss>/`, Per-Request는 `.evidence/<yyyyMMdd-HHmmss>-<요청 요약>/`
+  - 폴더: main checkout 루트의 `.evidence/features/<feature 폴더 이름>/task-<nnn>/<yyyyMMdd-HHmmss>/`, Per-Request는 `.evidence/<yyyyMMdd-HHmmss>-<요청 요약>/`
   - main checkout 루트: `git rev-parse --path-format=absolute --git-common-dir`의 상위 디렉토리, git이 아니면 `~/.claude/commands/project-init.md` §대상 프로젝트 루트
 - 같은 폴더 `manifest.md`에 요청마다 요청·대상 환경·시각·HEAD와 커밋 안 된 변경 유무, 쓰기를 했으면 바꾸기 전후 상태를 적고, 근거에 그 폴더 경로를 붙인다.
 - `.evidence/`가 `git check-ignore`로 무시되지 않으면 처음 저장하기 전에 `.git/info/exclude`에 더한다.
@@ -39,7 +39,7 @@ description: >-
 ## 판단 기준
 1. 검증 조건과 별개로, Task 목적이 말하는 동작이 실제로 되는가.
 2. 검증 조건을 채우는가.
-3. spec.md의 완료 조건·제약·제외 범위, design.md의 지켜야 할 결정(Per-Request는 `docs/design.md`의 책임 경계·의존 방향·외부 계약·불변 조건), 기존 모듈 경계와 의존 방향을 지키는가.
+3. spec.md의 완료 조건·제약·제외 범위, design.md의 지켜야 할 결정(Per-Request는 `docs/design.md`의 모듈 경계·의존 방향·외부 계약·불변 조건), 기존 모듈 경계와 의존 방향을 지키는가.
 4. Phased에서는 이 Task를 `[x]`로 바꾸면 매핑된 Task가 모두 `[x]`가 되는 `SPEC §5.N`마다, 매핑된 Task들의 변경을 합쳐 그 조건이 성립하는지 본다.
    - `성립` / `불성립`(→ `correctness`) / `미확인` 중 하나로 적는다.
    - 성립하지 않는 문장이 매핑된 Task의 목적·검증 조건 어디에도 없으면, 코드가 아니라 Task 매핑의 문제이므로 reject하지 않고 `매핑 누락`으로 적는다.
