@@ -36,7 +36,7 @@ Claude Code 개인 설정 저장소.
 | `skills/analyze` · `explain` | 원인 분석·선택지 비교 / 동작 설명 |
 | `skills/implement` · `verify` | 구현 / 판정과 판정 뒤 기록 |
 | `skills/commit-push` | 스테이징·커밋·푸시 |
-| `rules/` | `paths`에 맞는 파일에 Read·Write·Edit를 쓰면 로드되고, 쓰기 전에는 `CLAUDE.md` §범위에 따라 직접 읽는 언어별·문서별 기준 |
+| `rules/` | `paths`에 맞는 파일을 다룰 때 읽는 언어별·문서별 기준 |
 | `tools/measure/` | `config-review` 적용 전후 판을 Docker 컨테이너에서 돌리는 측정 도구(토큰은 §기계별 설정) |
 
 ## 운영 메모
@@ -44,13 +44,11 @@ Claude Code 개인 설정 저장소.
 - `context-restore`·`cross-analyze`·`config-review`는 `disallowed-tools`로 쓰기 도구를 막지만 Bash와 subagent에는 걸리지 않으므로 본문에도 적는다.
 - `rules/`는 작업 디렉토리 안 파일에만 걸리고, `paths` 외 필드는 무시되어 `paths` 대신 `globs`를 쓰면 항상 로드된다(공식 문서 memory §Rule frontmatter reference).
 - `.gitignore`는 허용 목록 방식이며 `features/`, 세션 데이터, credential, 기계마다 다른 `settings.json`은 추적하지 않는다.
-- 외부 시스템 호출 범위는 각 프로젝트 `CLAUDE.md`의 `## 검증 환경`에 허용 대상과 읽기·쓰기 범위로 적고, 그 밖의 운영 데이터 조회·쓰기·비용이 생기는 호출은 먼저 묻는다(`CLAUDE.md` §범위).
+- 외부 시스템 호출 범위는 각 프로젝트 `CLAUDE.md`의 `## 검증 환경`에 적는다.
 - verify가 판정에 쓴 응답 원본은 main checkout 루트의 `.evidence/`에 남기고 `.git/info/exclude`로 커밋에서 빼며, 자동으로 지워지지 않는다.
-- 응답 길이는 output style `Concise`가 맡는다.
 
 ## 기계별 설정
 `settings.json`과 토큰은 추적하지 않으므로, 새 기계에서 아래를 한 번 한다.
 - `settings.json`에 `"outputStyle": "Concise"`를 둔다.
-- `settings.json`에 `"attribution": {"commit": ""}`를 둔다. 이 설정이 있으면 하네스가 커밋 메시지에 `Co-Authored-By` 줄을 넣으라고 지시하지 않는다(`commit-push` §메시지 템플릿).
-- 모든 세션에 걸 hook이 있으면 `settings.json`에 등록한다(`rules/claude-config-authoring.md`).
+- `settings.json`에 `"attribution": {"commit": ""}`를 둔다(하네스가 `Co-Authored-By` 줄을 요구하지 않게).
 - `config-review` 측정을 돌릴 기계는 `claude setup-token`으로 받은 토큰을 `~/.config/claude/review-token`에 저장한다.
