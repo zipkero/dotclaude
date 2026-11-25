@@ -20,7 +20,6 @@ spec.md·design.md의 `## 승인 전 확인`은 사용자 판단이 필요한 �
 
 ## 작성 후 검토
 `/spec-init`·`/design-init`·`/implement-init`이 문서를 쓰거나 다시 쓰거나, 다음 단계 문서가 근거로 삼는 spec.md·design.md 내용을 main이 직접 고치면, main은 아래를 한다.
-앞 단계 문서의 지금 내용이 이 절차를 통과하지 못했거나 `승인 전 확인`에 `(보류)`가 아닌 질문이 남았으면, 다음 단계 문서의 검토를 맡기지 않는다.
 1. doc-reviewer agent에 `<feature-dir>`, 대상 문서, 그 문서를 쓰는 command 경로를 넘기고, 대화 내용은 넘기지 않는다.
 2. main은 문서가 이번 대화에서 사용자가 확정한 내용·요청 의도와 어긋나는지 직접 보고, 지적마다 doc-reviewer 출력의 값으로 `수정 소유 단계`를 붙인다.
 3. 지적의 `수정 소유 단계`가 모두 대상 문서의 command이면 작성자(spec.md는 main, design.md·implement.md는 analyzer)가 지적만 받아 고치고, 새 doc-reviewer에 직전 지적을 넘겨 1·2를 다시 한다.
@@ -28,7 +27,6 @@ spec.md·design.md의 `## 승인 전 확인`은 사용자 판단이 필요한 �
 4. `수정 소유 단계`가 대상 문서의 command가 아닌 지적이 있거나 2회 고친 뒤에도 지적이 남으면 멈추고, 지적과 근거와 선택지를 사용자에게 알리며, 선택지에는 고치지 못한 지적을 안고 진행하는 안을 넣는다.
    사용자가 진행을 고르면 통과로 보고, 다른 답이면 반영한 뒤 1부터 다시 하며 고치기 횟수는 새로 센다.
 5. doc-reviewer가 `pass`이고 main의 지적도 없으면 doc-reviewer의 남은 지적을 사용자에게 알리고 그 command의 남은 절차를 한다.
-   남은 지적을 문서에 반영하려면 3번의 고치기로 하고 1부터 다시 한다.
 
 ## 재작성 시 승인 취소
 `/spec-init`·`/design-init`·`/implement-init`으로 기존 문서를 다시 쓰거나, 다음 단계 문서가 근거로 삼는 spec.md·design.md 내용을 main이 직접 고칠 때, implement.md에 `[x]` Task가 있으면 `[ ]`로 되돌아갈 수 있는 Task를 알리고 먼저 묻는다.
