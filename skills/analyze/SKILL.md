@@ -2,7 +2,7 @@
 name: analyze
 description: >-
   Debugging and design analysis. Finds the cause behind a symptom or question, and compares structural or design options to converge on one
-  recommendation, without writing files. Run by main directly, or by the analyzer agent when the user asks for an independent analysis.
+  recommendation, without writing files.
   For explaining how existing code, a change, or a system works, use `explain` instead.
 ---
 
