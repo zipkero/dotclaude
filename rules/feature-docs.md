@@ -22,7 +22,7 @@ spec.md·design.md의 `## 승인 전 확인`은 사용자 판단이 필요한 �
 `/spec-init`·`/design-init`·`/implement-init`이 문서를 쓰거나 다시 쓰거나 main이 근거 수정을 하면, main은 아래를 한다.
 1. doc-reviewer agent에 `<feature-dir>`, 대상 문서, 그 문서를 쓰는 command 경로를 넘기고, 대화 내용은 넘기지 않는다.
 2. main은 문서가 이번 대화에서 사용자가 확정한 내용·요청 의도와 어긋나는지 직접 보고, 지적마다 `수정 소유 단계`(`spec-init`·`design-init`·`implement-init`·`사용자 판단` 중 하나)를 붙인다.
-3. 지적의 `수정 소유 단계`가 모두 대상 문서의 command이면 작성자(spec.md는 main, design.md·implement.md는 analyzer)가 지적만 받아 고치고, 새 doc-reviewer에 직전 지적을 넘겨 1·2를 다시 한다.
+3. 지적의 `수정 소유 단계`가 모두 대상 문서의 command이면 그 문서를 쓰거나 고친 쪽이 지적만 받아 고치고, 새 doc-reviewer에 직전 지적을 넘겨 1·2를 다시 한다.
    고치기는 문서마다 최대 2회다.
 4. `수정 소유 단계`가 대상 문서의 command가 아닌 지적이 있거나 2회 고친 뒤에도 지적이 남으면 멈추고, 지적과 근거와 선택지를 사용자에게 알리며, 선택지에는 고치지 못한 지적을 안고 진행하는 안을 넣는다.
    사용자가 진행을 고르면 통과로 보고, 다른 답이면 반영한 뒤 1부터 다시 하며 고치기 횟수는 새로 센다.
@@ -33,6 +33,7 @@ spec.md·design.md의 `## 승인 전 확인`은 사용자 판단이 필요한 �
 다시 쓰거나 고치면 main이 아래를 한다.
 - 뜻이 바뀐 `SPEC §5.N`·`DESIGN §N`을 참조하거나 목적·검증 조건이 바뀐 Task와, 그 Task에 의존하는 뒤쪽 Task를 `[ ]`로 되돌리고 `승인 근거`를 지운다.
 - 영향 범위를 알 수 없으면 모두 되돌린다.
-- Task를 하나라도 되돌리면 README의 `IMPLEMENT`를 `[ ]`로 되돌리고, spec.md를 다시 쓰거나 근거 수정했으면 `DESIGN`을 `[ ]`로 되돌린다.
+- Task를 하나라도 되돌리면 README의 `IMPLEMENT`를 `[ ]`로 되돌린다.
+- spec.md를 다시 쓰거나 근거 수정했으면 README의 `DESIGN`을 `[ ]`로 되돌린다.
 - 다시 쓰는 문서보다 뒤 단계인 design.md·implement.md는 지우지 않고, Task의 내용·ID·순서는 `/implement-init` 재작성이 아니면 그대로 둔다.
 - 작업 히스토리에 `- <yyyy-MM-dd>: <SPEC|DESIGN|IMPLEMENT> <재작성|수정>`(command로 다시 썼으면 `재작성`, 근거 수정이면 `수정`)과 되돌리거나 지운 Task를 적는다.
