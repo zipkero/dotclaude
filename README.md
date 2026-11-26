@@ -27,6 +27,7 @@ Claude Code 개인 설정 저장소.
 | `agents/implementer.md` | Phased 구현(체크박스는 main이 바꾼다) |
 | `agents/verifier.md` | verify 판정만 |
 | `agents/doc-reviewer.md` | feature 문서 작성·근거 수정 직후 대화 맥락 없이 검토 |
+| `agents/config-reviewer.md` | `config-review` 제안을 대화 맥락 없이 판정 |
 | `commands/project-init.md` | 루트 `README.md`·`ROADMAP.md`·`docs/product.md`·`docs/design.md` 생성 |
 | `commands/spec-init.md` · `design-init.md` · `implement-init.md` | feature 문서 생성 |
 | `commands/implement-loop.md` | 남은 Task 반복 실행 |
