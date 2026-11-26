@@ -12,7 +12,7 @@ disallowed-tools: Write, Edit, NotebookEdit
 ## 복원 절차
 1. `CONTEXT.md`를 읽고, 없으면 루트 문서와 `features/*/README.md`의 `## 상태`로 알 수 있는 것만 전하고 멈춘다.
 2. `현재 작업 문서`·`먼저 읽을 파일`·`확정된 결정`·`알아낸 사실`이 가리키는 파일을 읽고, Task 상태는 feature 문서에서 읽는다.
-3. 저장된 branch·HEAD·변경 파일과 `진행` 줄의 변경 파일을 지금 Git 상태와 비교해, 그 사이 커밋된 것과 어긋난 것을 나눈다.
+3. 저장된 branch·HEAD·변경 파일과 implement.md Task의 `진행` 줄에 적힌 변경 파일을 지금 Git 상태와 비교해, 그 사이 커밋된 것과 어긋난 것을 나눈다.
 4. `문서 반영 필요` 항목이 원본에 반영됐는지 확인한다.
 
 ## 복원 보고
