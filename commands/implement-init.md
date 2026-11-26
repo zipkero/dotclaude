@@ -36,7 +36,7 @@ Feature directory: $ARGUMENTS
 - 동작에 필요한 기반·연결 작업은 빌드·정적 검사로만 확인되더라도 따로 Task로 떼지 않고 그 동작의 Task에 넣는다.
 - `확인`은 목적의 동작을 직접 돌려 보는 방법으로 고르고, 빌드·lint·diff만으로 끝내는 건 동작이 바뀌지 않는 Task뿐이다.
 - 각 `SPEC §5.N`마다 매핑된 Task 중 하나 이상은 `확인`을 저장소에 남는 테스트로 하고, 예외는 아래 수동 확인 대상뿐이다.
-- `결과`에는 참조한 `SPEC §5.N`마다 기대 결과가 서로 다른 입력·상태 중 이 Task의 구현이 틀리면 결과가 기대와 달라지는 것을, spec.md·design.md가 정한 기대 결과와 함께 적는다.
+- `결과`에는 참조한 `SPEC §5.N`마다, 기대 결과가 서로 다른 입력·상태 중 이 Task의 구현이 틀리면 기대와 어긋나는 것을 spec.md·design.md가 정한 기대 결과와 함께 적는다.
 - 문서로 기대 결과가 정해지지 않는 입력·상태는, `SPEC §5.N`이 성립하는지가 갈리면 선택지와 함께 main에 돌려주고, 아니면 `(구현에서 정한다)`로 남긴다.
 - main은 돌려받은 입력·상태에 대한 사용자 답을 `~/.claude/rules/feature-docs.md` §작성 후 검토 전에 `결과`에 더한다.
 - spec.md §3에 사용자가 지정한 검증 방법은 관련 Task의 `확인`에 넣는다.
@@ -54,4 +54,4 @@ Feature directory: $ARGUMENTS
 
 ## main 마무리
 - `~/.claude/rules/feature-docs.md` §작성 후 검토를 통과하면 README의 `IMPLEMENT` 체크박스는 그대로 두고, 작업 히스토리에 `- <yyyy-MM-dd>: IMPLEMENT 체크리스트 작성`을 더한다(재작성이면 `~/.claude/rules/feature-docs.md` §재작성 시 승인 취소).
-- 다음은 한 Task씩 `implement` → `verify`를 부르거나 `/implement-loop <feature-dir>`로 이어서 돌린다.
+- 다음 단계는 한 Task씩 `implement`를 부르거나 `/implement-loop <feature-dir>`를 돌리는 것이다.
