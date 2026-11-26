@@ -6,8 +6,7 @@ description: >-
 ---
 
 ## 컨텍스트 로딩
-`$ARGUMENTS`나 이번 요청이 특정 feature의 작업이면 Phased mode이고, 그 feature를 활성 feature라고 한다.
-인자·사용자·위임 프롬프트가 feature나 Task를 짚었거나, 이 대화의 init command나 `/context-restore`가 잡은 feature를 이어 가는 요청이 그렇다.
+`$ARGUMENTS`·사용자·위임 프롬프트가 feature나 Task를 짚었거나, 이 대화의 init command나 `/context-restore`가 잡은 feature를 이어 가는 요청이면 Phased mode이고, 그 feature를 활성 feature라고 한다.
 그 밖에는 Per-Request mode이며, `features/`를 만들지 않고 요청한 변경을 한다.
 
 Phased mode에서는:
@@ -19,8 +18,6 @@ Phased mode에서는:
 Per-Request에서는 아래의 design.md를 요청 내용이나 `docs/design.md`로, '지켜야 할 결정'을 `docs/design.md`의 모듈 경계·의존 방향·외부 계약·불변 조건으로 바꿔 읽는다.
 아래에서 멈출 때 Phased는 `blocked`로 알린다.
 - design.md가 정하지 않은 외부 계약을 만들거나 바꿔야 하거나, design.md의 지켜야 할 결정을 바꾸거나 §5의 정해지지 않은 Decision Point를 정해야 하면 코드를 쓰기 전에 멈추고 묻는다.
-- 범위 안에서 리팩터링하더라도 외부 계약과 다른 모듈의 동작은 바꾸지 않는다.
-- design.md가 정한 추상화·확장 포인트는 만든다.
 - 범위 밖에서 발견한 문제는 고치지 않고 비고에 적되, 그 때문에 이미 `[x]`인 Task가 깨졌으면 멈추고 묻는다.
 
 ## implementer 위임 기준
@@ -47,7 +44,7 @@ main은 Phased를 implementer agent에 맡기고, Per-Request는 직접 구현�
 4. 비고 — 범위 밖 발견, 확인 못 한 것, 미룬 것.
 5. 접근 이탈 — Task 접근·design.md 기본안·요청과 다르게 정했거나 이들이 정하지 않아 직접 정한 것(범위 안 리팩터링 포함), 이유와 버린 대안, 원래 방식이 지키던 성질이 유지되는 근거, `file:line`
    문서는 고치지 않고 여기에만 적는다.
-6. 실행한 검증 — 돌린 명령과 결과, 확인 수단을 바꿨으면 `대체: <조건의 수단> → <쓴 수단> — <이유>`, Phased에서 `확인`이 테스트면 `결과`가 말하는 대상마다 그 대상만 깨뜨리는 변경에 실패하는 테스트(`파일:이름`, 여러 대상이 한 테스트를 가리켜도 된다).
+6. 실행한 검증 — 돌린 명령과 결과, 확인 수단을 바꿨으면 `대체: <조건의 수단> → <쓴 수단> — <이유>`, Phased에서 `확인`이 테스트면 대상마다 §코드와 테스트의 기준을 채우는 테스트(`파일:이름`, 여러 대상이 한 테스트를 가리켜도 된다).
 
 ## 완료
 main이 하는 일이다.
