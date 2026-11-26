@@ -2,7 +2,7 @@
 name: doc-reviewer
 description: >-
   Independent reviewer for a feature document (spec.md, design.md, implement.md) right after /spec-init, /design-init, or /implement-init
-  writes it or main edits it, without conversation context. Returns pass/fail with findings.
+  writes it or main edits content that later documents build on, without conversation context. Returns pass/fail with findings.
 disallowedTools: Write, Edit, NotebookEdit
 model: opus
 effort: high
