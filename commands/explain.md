@@ -50,7 +50,7 @@ Scope: $ARGUMENTS
 - 남은 칸 중 이 대상에 해당하는 것을 끝에 한 줄로 알리고, 사용자가 고른 칸을 이어서 쓴다.
 
 ## HTML로 쓸 때
-- 프로젝트 루트(`~/.claude/commands/project-init.md` §대상 프로젝트 루트)의 `docs/explain/<yyyy-MM-dd>-<대상 영어 kebab-case>.html` 한 파일에 해당하는 칸을 모두 쓴다.
+- 프로젝트 루트의 `docs/explain/<yyyy-MM-dd>-<대상 영어 kebab-case>.html` 한 파일에 해당하는 칸을 모두 쓴다.
 - 파일 첫머리에 설명한 시점의 commit 해시를 적는다.
 - 다이어그램은 mermaid로 그리고, 호출 흐름은 flowchart, 여러 주체가 주고받는 순서는 sequenceDiagram, 업무 규칙의 상태 변화는 stateDiagram으로 그린다.
 - 부품이 셋 이상인 흐름은 앞 그림에 부품을 하나씩 더해 가는 그림 여러 장으로 그린다.
