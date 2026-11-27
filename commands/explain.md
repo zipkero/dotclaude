@@ -2,7 +2,7 @@
 description: >-
   Explain what code, a change, a Task, a system, or a business rule in code is, why it exists, how it is used, and which design choices shaped it,
   with diagrams, code facts cited by file:line, and general background knowledge.
-  Answers short first in conversation, or writes a full HTML page under docs/explain/ when asked. Level: default or 상세.
+  Answers in conversation, or writes a full HTML page under docs/explain/ when asked. Level: default or 상세.
 argument-hint: "[HTML] [상세] <대상>"
 disable-model-invocation: true
 ---
@@ -61,12 +61,8 @@ Scope: $ARGUMENTS
 
 다 쓴 뒤 이름·숫자·`file:line`을 소스를 다시 열어 대조한다.
 
-## 대화로 답할 때
-- 처음에는 무엇이고 왜 필요한가와 동작 흐름만 쓰고 멈춘다.
-- 끝에 전체 그림을 이어 쓸 수 있다고 한 줄로 알린다.
-
 ## HTML로 쓸 때
-- 프로젝트 루트의 `docs/explain/<yyyy-MM-dd>-<대상 영어 kebab-case>.html` 한 파일에 §칸을 모두 쓴다.
+- 프로젝트 루트의 `docs/explain/<yyyy-MM-dd>-<대상 영어 kebab-case>.html` 한 파일에 쓴다.
 - 끝에 무엇을 읽었고 무엇을 못 읽었는지, 테스트가 어디까지 보장하는지 한 줄로 적는다.
 - 그림은 mermaid로 그린다.
 - 코드 블록에는 언어를 지정하고 highlight.js로 문법을 강조한다.
