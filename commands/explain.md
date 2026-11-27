@@ -1,8 +1,8 @@
 ---
 description: >-
-  Walk through how code, a change, a Task, a system, or a business rule in code works end to end with diagrams and source excerpts.
-  Answers short first in conversation, or writes a full HTML document under docs/explain/ when asked.
-argument-hint: "[HTML] <대상>"
+  Walk through how code, a change, a Task, a system, or a business rule in code works end to end with diagrams and source excerpts, based on the code alone.
+  Answers short first in conversation, or writes a full HTML document under docs/explain/ when asked. Level: default, 쉽게, or 상세.
+argument-hint: "[HTML] [쉽게|상세] <대상>"
 disable-model-invocation: true
 ---
 
@@ -11,13 +11,19 @@ Scope: $ARGUMENTS
 ## 역할
 - 코드, 변경, Task, 시스템, 코드 속 업무 규칙이 무엇이고 어떻게 동작하는지, 처음 보는 사람도 코드를 다 읽지 않고 알 수 있게 설명한다.
 - main이 직접 하고, 이 명령으로 쓰는 파일은 HTML을 요청받았을 때의 `docs/explain/` 파일뿐이다.
+- Scope 앞쪽의 `HTML`은 출력 형식, `쉽게`·`상세`는 설명 수준이고, 나머지가 대상이다.
 
 ## 읽을 것
 - 대상과 함께, 대상을 부르는 쪽과 결과를 받는 쪽, 관련 테스트까지 읽는다.
 - Scope에 대상이 없으면 활성 feature(`~/.claude/skills/implement/SKILL.md` §컨텍스트 로딩)나 대화에서 다루던 대상으로 정하고, 무엇으로 정했는지 밝힌다.
-- feature 문서·커밋 메시지·PR 본문은 지금 코드·diff와 맞는지 확인하고 쓴다.
-  다르면 코드를 따르고 다르다고 적는다.
-- 여러 방법 중 왜 이 방식을 골랐는지는 코드가 아니라 커밋·PR·feature 문서에서 찾아 출처와 함께 적고, 기록에 없으면 `(추정)`을 붙인다.
+- 설명은 코드를 직접 분석해 쓰고, feature 문서·커밋 메시지·PR 본문은 Task·변경이 어느 코드인지 찾을 때만 쓴다.
+- 왜 이 방식으로 만들었는지는 코드 주석에 있으면 인용하고, 없으면 코드 구조에서 추론해 `(추정)`을 붙인다.
+
+## 수준
+- 기본: 아래 칸 규칙대로 쓴다.
+- `쉽게`: 그 분야를 모르는 사람이 읽는다고 보고, 낯선 용어를 풀 때 일상 비유를 하나 붙이고, 한 문장에 한 가지만 짧게 쓴다.
+  다루는 내용은 기본과 같다.
+- `상세`: 흐름과 예외와 경계 칸을 쓸 때 대상 안의 모든 함수·분기·실패 경로를 다룬다.
 
 ## 표현
 - 낯선 용어는 처음 나올 때 한 번 푼다.
@@ -30,11 +36,12 @@ Scope: $ARGUMENTS
 ## 칸
 아래 순서로 쓰고, 앞에서 설명한 건 반복하지 않는다.
 결론·흐름·근거는 늘 쓰고, 나머지 칸은 대상에 해당할 때만 쓴다.
-1. 결론 — 첫 문장은 대상이 무엇을 하는지만, 다음 한 문장은 사용자에게 주는 영향을 쓴다.
+1. 결론 — 첫 문장은 대상이 무엇을 하는지만 쓴다.
    사용자가 따로 물은 것이 있으면 첫 문장 바로 다음에 답한다.
    변경·Task이면 이전 동작과 남아 있던 문제를 한 문장 더한다.
 2. 전체 그림 — 대상이 속한 큰 흐름 다이어그램과 그 안의 대상 위치.
-3. 흐름 — 대표 입력 하나가 진입점부터 반환까지 지나가는 호출 흐름 다이어그램과, 단계마다 무엇을 하고 그 단계가 왜 필요한지.
+3. 흐름 — 대상 코드가 하는 일마다, 대표 입력 하나가 지나가는 호출 흐름 다이어그램과 단계마다 무엇을 하고 왜 필요한지.
+   진입점에서 반환까지 이어지지 않아도, 함수·타입이 이어져 한 가지 일을 하는 부분은 흐름으로 쓴다.
    대상이 업무 규칙이면 다이어그램 앞에 규칙 표(이럴 때 · 이렇게 · `file:line`)를 두고, 업무 용어와 코드 이름이 다르면 둘 다 적는다.
    코드가 언제나 지키는 약속(예: 취소 상태는 한 곳에서만 바꾼다)이 있으면 함께 적는다.
    변경·Task이면 다이어그램에서 달라진 단계를 표시하고, 그 단계를 왜 이 방식으로 구현했는지 적는다.
@@ -51,8 +58,7 @@ Scope: $ARGUMENTS
 
 ## HTML로 쓸 때
 - 프로젝트 루트의 `docs/explain/<yyyy-MM-dd>-<대상 영어 kebab-case>.html` 한 파일에 해당하는 칸을 모두 쓴다.
-- 파일 첫머리에 설명한 시점의 commit 해시를 적는다.
-- 다이어그램은 mermaid로 그리고, 호출 흐름은 flowchart, 여러 주체가 주고받는 순서는 sequenceDiagram, 업무 규칙의 상태 변화는 stateDiagram으로 그린다.
-- 부품이 셋 이상인 흐름은 앞 그림에 부품을 하나씩 더해 가는 그림 여러 장으로 그린다.
+- 파일 첫머리에 설명한 시점의 commit 해시와 설명 수준을 적는다.
+- 다이어그램은 mermaid로 그린다.
 - 예외와 경계부터는 `<details>`로 접는다.
 - 대화에는 결론과 파일 경로만 적는다.
