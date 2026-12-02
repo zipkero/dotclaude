@@ -1,0 +1,96 @@
+#!/bin/sh
+# usage: sh diff-suspects.sh [<base>]
+# <base>(없으면 HEAD)부터 작업 트리까지와 추적 안 된 파일의 diff에서,
+# 실패를 가리거나 테스트 입력에만 맞춘 코드일 수 있는 줄을 한 줄에 하나씩 낸다.
+# 출력: <종류>\t<파일>:<줄>\t<줄 내용>  (찾은 게 없으면 출력 없음, <base>가 커밋이 아니면 exit 2)
+#   suppress      운영 파일에 더한 lint·타입·커버리지 억제
+#   test-env      운영 파일에 더한 테스트 환경 판별
+#   swallow       운영 파일에 더한 빈 에러 처리
+#   skip          테스트 파일에 더한 skip·only
+#   timing        테스트 파일에 더한 대기, 아무 파일에 더한 숫자가 있는 retry·timeout
+#   assert-del    테스트 파일에서 지운 assertion 줄(줄 번호는 바꾸기 전 파일 기준)
+#   check-config  lint·타입·테스트·CI 설정 파일의 변경(파일마다 첫 변경 줄 하나)
+#   literal       운영 파일에 더한 리터럴이 같은 diff의 테스트 파일에도 있음
+set -eu
+base=${1:-HEAD}
+git rev-parse -q --verify "$base^{commit}" >/dev/null || { echo "diff-suspects: bad base '$base'" >&2; exit 2; }
+cd "$(git rev-parse --show-toplevel)"
+
+{
+  git -c core.quotePath=false diff -U0 --no-color --no-ext-diff "$base" --
+  git -c core.quotePath=false ls-files --others --exclude-standard | while IFS= read -r f; do
+    git -c core.quotePath=false diff --no-index -U0 --no-color --no-ext-diff /dev/null "$f" || [ $? -eq 1 ]
+  done
+} | awk -v q="'" '
+function is_test(f) {
+  return f ~ /(_test\.go|\.(test|spec)\.[cm]?[jt]sx?|_test\.py|_spec\.rb|Tests?\.cs)$/ ||
+         f ~ /(^|\/)test_[^\/]*\.py$/ ||
+         f ~ /(^|\/)(tests?|__tests__|spec)\// ||
+         f ~ /\.Tests?\//
+}
+function is_config(f) {
+  return f ~ /(^|\/)(\.eslintrc[^\/]*|eslint\.config\.[cm]?[jt]s|tsconfig[^\/]*\.json|\.golangci\.ya?ml|pyproject\.toml|setup\.cfg|\.flake8|tox\.ini|(jest|vitest)\.config\.[cm]?[jt]s|\.editorconfig|\.globalconfig|Directory\.Build\.props|[^\/]*\.ruleset)$/ ||
+         f ~ /(^|\/)\.github\/workflows\//
+}
+function emit(kind, n) { printf "%s\t%s:%d\t%s\n", kind, file, n, text }
+BEGIN {
+  litre = "\"[^\"][^\"][^\"][^\"]*\"|" q "[^" q "][^" q "][^" q "][^" q "]*" q "|[0-9][0-9][0-9][0-9]*"
+  np = 0
+}
+/^diff / { inh = 0; next }
+!inh && /^--- / {
+  ofile = substr($0, 5); sub(/^a\//, "", ofile)
+  next
+}
+!inh && /^\+\+\+ / {
+  file = substr($0, 5); sub(/^b\//, "", file)
+  if (file == "/dev/null") file = ofile
+  test = is_test(file)
+  config = is_config(file)
+  next
+}
+/^@@ / {
+  inh = 1
+  h = $0; sub(/^@@ -/, "", h); o = h; sub(/[, ].*$/, "", o)
+  sub(/^[^+]*\+/, "", h); sub(/[, ].*$/, "", h)
+  oln = o + 0; ln = h + 0
+  next
+}
+/^[-+]/ {
+  text = substr($0, 2)
+  sub(/\r$/, "", text)
+  n = (substr($0, 1, 1) == "+") ? ln : oln
+  if (config && !(file in configseen)) { configseen[file] = 1; emit("check-config", n) }
+}
+/^-/ {
+  if (test && text ~ /[Aa]ssert|expect\(|Equal|[Ss]hould|require\.|t\.(Error|Fatal)|\.to(Be|Equal)|Verify\(/) emit("assert-del", oln)
+  oln++
+  next
+}
+/^\+/ {
+  if (test) {
+    if (text ~ /\.(skip|only|todo)\(|(^|[^A-Za-z_])(xit|xdescribe|fit|fdescribe)\(|t\.Skip|#\[ignore\]|@Disabled|pytest\.mark\.(skip|xfail)|\[Ignore|Skip *=/) emit("skip", ln)
+    if (text ~ /[Ss]leep\(|waitForTimeout|setTimeout\(|Task\.Delay|time\.After/) emit("timing", ln)
+  } else {
+    if (text ~ /eslint-disable|@ts-ignore|@ts-expect-error|nolint|# *noqa|# *type: *ignore|#!?\[allow\(|@SuppressWarnings|SuppressMessage|pragma warning disable|<NoWarn>|istanbul ignore|c8 ignore/) emit("suppress", ln)
+    if (text ~ /NODE_ENV|testing\.Testing\(\)|IS_TEST|isTest|JEST_WORKER_ID|PYTEST_CURRENT_TEST/) emit("test-env", ln)
+    if (text ~ /catch *(\([^)]*\))? *\{ *\}|except[^:]*: *pass|_ *= *err *$/) emit("swallow", ln)
+  }
+  if (text ~ /([Rr]etr(y|ies)|[Tt]imeout).*[0-9]/ && !(test && text ~ /[Ss]leep\(|waitForTimeout|setTimeout\(|Task\.Delay|time\.After/)) emit("timing", ln)
+  s = text
+  while (match(s, litre)) {
+    lit = substr(s, RSTART, RLENGTH)
+    if (test) tlit[lit] = 1
+    else { np++; plit[np] = lit; ploc[np] = file ":" ln; ptext[np] = text }
+    s = substr(s, RSTART + RLENGTH)
+  }
+  ln++
+}
+END {
+  for (i = 1; i <= np; i++)
+    if (plit[i] in tlit && !((ploc[i]) in seen)) {
+      seen[ploc[i]] = 1
+      printf "literal\t%s\t%s\n", ploc[i], ptext[i]
+    }
+}
+'
