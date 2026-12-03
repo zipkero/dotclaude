@@ -39,7 +39,7 @@ Claude Code 개인 설정 저장소.
 | `skills/implement` · `verify` | 구현 / 판정과 판정 뒤 기록 |
 | `skills/commit-push` | 스테이징·커밋·푸시 |
 | `rules/` | `paths`에 맞는 파일을 다룰 때 읽는 언어별·문서별 기준 |
-| `tools/diff-suspects.sh` | verify가 diff에서 실패를 가리거나 테스트 입력에만 맞춘 코드일 수 있는 줄(종류는 스크립트 머리 주석)을 찾는 스크립트 |
+| `tools/diff-suspects.sh` | verify가 diff에서 실패를 가리거나 테스트 입력에서만 다르게 동작하는 변경일 수 있는 줄(종류는 스크립트 머리 주석)을 찾는 스크립트 |
 | `tools/measure/` | `config-review` 적용 전후 판을 Docker 컨테이너에서 돌리는 측정 도구(토큰은 §기계별 설정) |
 
 ## 운영 메모
