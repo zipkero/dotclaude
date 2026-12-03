@@ -6,10 +6,11 @@
 #   suppress      운영 파일에 더한 lint·타입·커버리지 억제
 #   test-env      운영 파일에 더한 테스트 환경 판별
 #   swallow       운영 파일에 더한 빈 에러 처리
-#   skip          테스트 파일에 더한 skip·only
+#   skip          테스트 파일에 더한 skip·only·build 태그
 #   timing        테스트 파일에 더한 대기, 아무 파일에 더한 숫자가 있는 retry·timeout
 #   assert-del    테스트 파일에서 지운 assertion 줄(줄 번호는 바꾸기 전 파일 기준)
-#   check-config  lint·타입·테스트·CI 설정 파일의 변경(파일마다 첫 변경 줄 하나)
+#   fixture       테스트 데이터·snapshot·golden 파일의 변경(파일마다 첫 변경 줄 하나)
+#   check-config  lint·타입·테스트·빌드·CI 설정 파일의 변경(파일마다 첫 변경 줄 하나)
 #   literal       운영 파일에 더한 리터럴이 같은 diff의 테스트 파일에도 있음
 set -eu
 base=${1:-HEAD}
@@ -26,10 +27,15 @@ function is_test(f) {
   return f ~ /(_test\.go|\.(test|spec)\.[cm]?[jt]sx?|_test\.py|_spec\.rb|Tests?\.cs)$/ ||
          f ~ /(^|\/)test_[^\/]*\.py$/ ||
          f ~ /(^|\/)(tests?|__tests__|spec)\// ||
-         f ~ /\.Tests?\//
+         f ~ /\.Tests?\// ||
+         is_fixture(f)
+}
+function is_fixture(f) {
+  return f ~ /(^|\/)(testdata|__snapshots__|fixtures?|golden)\// ||
+         f ~ /\.(snap|golden)$/
 }
 function is_config(f) {
-  return f ~ /(^|\/)(\.eslintrc[^\/]*|eslint\.config\.[cm]?[jt]s|tsconfig[^\/]*\.json|\.golangci\.ya?ml|pyproject\.toml|setup\.cfg|\.flake8|tox\.ini|(jest|vitest)\.config\.[cm]?[jt]s|\.editorconfig|\.globalconfig|Directory\.Build\.props|[^\/]*\.ruleset)$/ ||
+  return f ~ /(^|\/)(\.eslintrc[^\/]*|eslint\.config\.[cm]?[jt]s|tsconfig[^\/]*\.json|\.golangci\.ya?ml|pyproject\.toml|setup\.cfg|\.flake8|tox\.ini|pytest\.ini|(jest|vitest|playwright)\.config\.[cm]?[jt]s|\.mocharc[^\/]*|\.editorconfig|\.globalconfig|Directory\.Build\.props|[^\/]*\.ruleset|package\.json|Makefile|[^\/]*\.csproj|[^\/]*\.runsettings|Cargo\.toml)$/ ||
          f ~ /(^|\/)\.github\/workflows\//
 }
 function emit(kind, n) { printf "%s\t%s:%d\t%s\n", kind, file, n, text }
@@ -47,6 +53,7 @@ BEGIN {
   if (file == "/dev/null") file = ofile
   test = is_test(file)
   config = is_config(file)
+  fixture = is_fixture(file)
   next
 }
 /^@@ / {
@@ -61,6 +68,7 @@ BEGIN {
   sub(/\r$/, "", text)
   n = (substr($0, 1, 1) == "+") ? ln : oln
   if (config && !(file in configseen)) { configseen[file] = 1; emit("check-config", n) }
+  if (fixture && !(file in fixtureseen)) { fixtureseen[file] = 1; emit("fixture", n) }
 }
 /^-/ {
   if (test && text ~ /[Aa]ssert|expect\(|Equal|[Ss]hould|require\.|t\.(Error|Fatal)|\.to(Be|Equal)|Verify\(/) emit("assert-del", oln)
@@ -69,7 +77,7 @@ BEGIN {
 }
 /^\+/ {
   if (test) {
-    if (text ~ /\.(skip|only|todo)\(|(^|[^A-Za-z_])(xit|xdescribe|fit|fdescribe)\(|t\.Skip|#\[ignore\]|@Disabled|pytest\.mark\.(skip|xfail)|\[Ignore|Skip *=/) emit("skip", ln)
+    if (text ~ /\.(skip|only|todo)\(|(^|[^A-Za-z_])(xit|xdescribe|fit|fdescribe)\(|t\.Skip|#\[ignore\]|@Disabled|pytest\.mark\.(skip|xfail)|\[Ignore|Skip *=|^\/\/ *(go:build|\+build) /) emit("skip", ln)
     if (text ~ /[Ss]leep\(|waitForTimeout|setTimeout\(|Task\.Delay|time\.After/) emit("timing", ln)
   } else {
     if (text ~ /eslint-disable|@ts-ignore|@ts-expect-error|nolint|# *noqa|# *type: *ignore|#!?\[allow\(|@SuppressWarnings|SuppressMessage|pragma warning disable|<NoWarn>|istanbul ignore|c8 ignore/) emit("suppress", ln)

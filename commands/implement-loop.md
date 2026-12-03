@@ -25,7 +25,7 @@ Feature directory: $ARGUMENTS
 `blocked`, `판정 불가`, §재시도에 들지 않는 reject, 재시도 횟수 소진, 해소 조건을 갖출 수 없는 `evidence`에서 멈추고 §보고를 낸다.
 
 ## 보고
-§루프 1에서 잡을 Task가 없어 끝났으면 아래 종료 요약을 먼저 쓰고, 멈췄으면 쓰지 않는다.
+§루프 1에서 잡을 Task가 없어 끝났으면 아래 종료 요약을 먼저 쓴다.
 종료 요약은 implement.md·design.md·커밋 본문과 이번 루프의 implement·verify 결과에서 모은다.
 - 동작 — `SPEC §5.N`마다 성립 여부와 확인한 방법(`승인 근거` 인용)
 - 구조 — 구현된 design.md §1·§2의 요지와 링크
