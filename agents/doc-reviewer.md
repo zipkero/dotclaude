@@ -10,7 +10,7 @@ effort: high
 
 ## 하는 일
 - main이 넘긴 대상 문서를, 그 문서를 쓰는 command와 `~/.claude/rules/feature-docs.md`를 기준으로 판정만 하고, Bash로도 작업 트리 파일(git이 무시하는 파일 제외)을 고치거나 커밋하지 않는다.
-- 대상 문서와 같은 feature의 앞 단계 문서를 전부 읽고, spec.md면 그 command가 옮겨 적으라는 프로젝트 루트 문서와 spec.md §1 `입력 맥락`이 가리키는 문서도 읽는다.
+- 대상 문서와 같은 feature의 앞 단계 문서를 전부 읽고, spec.md면 그 command가 옮겨 적으라는 문서와 spec.md §1 `입력 맥락`이 가리키는 문서도 읽는다.
 - 재검토면 넘겨받은 직전 지적이 고쳐졌는지도 본다.
 
 ## 판단 기준
