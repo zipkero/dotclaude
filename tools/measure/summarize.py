@@ -3,6 +3,7 @@
 run.sh가 만든 판마다 모든 턴을 더한 측정값과 main의 도구 호출 순서, 작업 트리 변경, 응답 앞부분을 출력한다.
 CLAUDE.md loaded가 False인 판은 설정 사본이 로드되지 않은 것이므로 버린다.
 """
+import collections
 import glob
 import json
 import os
@@ -24,6 +25,30 @@ def tool_uses(path):
         content = json.loads(line).get("message", {}).get("content")
         if isinstance(content, list):
             yield from (c for c in content if c.get("type") == "tool_use")
+
+
+KEYS = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
+
+
+def usage(path):
+    # 스트리밍 중 같은 message id의 줄이 여러 번 기록되므로 id마다 한 번만 센다.
+    total, seen = dict.fromkeys(KEYS, 0), set()
+    for line in open(path, encoding="utf-8"):
+        if '"usage"' not in line:
+            continue
+        d = json.loads(line)
+        m = d.get("message")
+        if d.get("type") != "assistant" or not isinstance(m, dict) or m.get("id") in seen:
+            continue
+        seen.add(m.get("id"))
+        for k in KEYS:
+            total[k] += (m.get("usage") or {}).get(k, 0)
+    return total
+
+
+def agent_type(log):
+    meta = log[:-6] + ".meta.json"
+    return json.load(open(meta, encoding="utf-8")).get("agentType") if os.path.exists(meta) else "?"
 
 
 for run in sys.argv[1:]:
@@ -49,15 +74,18 @@ for run in sys.argv[1:]:
     results = [json.load(open(p, encoding="utf-8")) for p in turns]
     cost = sum(x.get("total_cost_usd", 0) for x in results)
     num_turns = sum(x.get("num_turns", 0) for x in results)
-    tokens_in = sum(x.get("usage", {}).get(k, 0) for x in results for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
-    tokens_out = sum(x.get("usage", {}).get("output_tokens", 0) for x in results)
+    by_agent = collections.defaultdict(lambda: dict.fromkeys(KEYS, 0))
+    for p, kind in [(main, "main")] + [(p, agent_type(p)) for p in sub_logs]:
+        for k, v in usage(p).items():
+            by_agent[kind][k] += v
     main_calls = [f"{c['name']}:{target(c)}" for c in tool_uses(main)]
     total_calls = len(main_calls) + sum(1 for p in sub_logs for _ in tool_uses(p))
     status = open(os.path.join(run, f"status-{os.path.basename(last)[:-5]}.txt"), encoding="utf-8").read().split("\n")
 
     print(f"\n##### {run} (턴 {len(turns)}회)")
-    print(f"num_turns {num_turns} cost ${cost:.2f} in {tokens_in} out {tokens_out} "
-          f"tools {total_calls} subagents {agent_types}")
+    print(f"num_turns {num_turns} cost ${cost:.2f} tools {total_calls} subagents {agent_types}")
+    for kind, u in sorted(by_agent.items()):
+        print(f"  {kind}: " + " ".join(f"{k} {u[k]}" for k in KEYS))
     print("CLAUDE.md loaded:", "Contents of /home/node/.claude/CLAUDE.md" in text)
     for call in main_calls:
         print("  ", call)
