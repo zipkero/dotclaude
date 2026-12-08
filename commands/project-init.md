@@ -36,9 +36,6 @@ disable-model-invocation: true
 ## 검증 명령
 - `<명령>` — <확인하는 것(build·typecheck·lint·test 중 해당하는 것)>
 
-바뀐 경로별 명령(경로마다 돌릴 명령이 다를 때만):
-- `<경로 패턴>` → <위 명령 중 돌릴 것>
-
 ## 문서
 - [ROADMAP.md](./ROADMAP.md)
 - [docs/product.md](./docs/product.md)
