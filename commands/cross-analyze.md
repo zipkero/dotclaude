@@ -3,7 +3,7 @@ description: >-
   Run N (3-5, default 3) independent agents on the same question and cross-verify their reports into a read-only consensus summary.
 argument-hint: "[N(3~5)] <질문>"
 disable-model-invocation: true
-disallowed-tools: Write, Edit, NotebookEdit
+disallowed-tools: Write, Edit, NotebookEdit, AskUserQuestion
 ---
 
 Scope: $ARGUMENTS
