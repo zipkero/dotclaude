@@ -9,7 +9,7 @@ Claude Code 개인 설정 저장소.
 - `features/<feature-dir>/`의 `spec.md`(완료 조건) → `design.md`(설계) → `implement.md`(Task와 검증 조건)가 단계 사이를 잇고, 다음 단계는 대화가 아니라 이 문서들을 읽는다.
 - 프로젝트 `docs/`는 지금 유효한 결정만 고쳐 쓰고, 결정의 이력은 git과 결정이 가리키는 `features/` 문서에 맡긴다(`rules/project-docs.md`).
 - feature README의 SPEC·DESIGN `[x]`는 문서 작성과 작성 후 검토 통과, Task의 `[x]`는 verify 승인, IMPLEMENT `[x]`는 모든 Task 승인과 `미확인` 해소를 뜻하고, reject는 `/implement-loop`가 아니면 사용자가 판단한다.
-- skill은 방법, agent는 컨텍스트를 아끼려고 따로 떼어 맡기는 실행자, command는 산출물 형식과 사용자가 직접 부르는 절차다(`rules/claude-config-authoring.md`).
+- skill은 방법, agent는 대화 맥락 없이 문서와 코드만으로 일하고 판단하게 하려고 따로 떼어 맡기는 실행자, command는 산출물 형식과 사용자가 직접 부르는 절차다(`rules/claude-config-authoring.md`).
 
 ## 흐름
 - **Phased**: `/spec-init → /design-init → /implement-init → implement → verification`
