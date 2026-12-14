@@ -32,7 +32,7 @@ spec.md·design.md의 `## 승인 전 확인`은 사용자 판단이 필요한 �
 ## 재작성 시 승인 취소
 `/spec-init`·`/design-init`·`/implement-init`으로 기존 문서를 다시 쓰거나 근거 수정을 할 때, implement.md에 `[x]` Task가 있으면 `[ ]`로 되돌아갈 수 있는 Task를 알리고 먼저 묻는다.
 다시 쓰거나 고치면 main이 아래를 한다.
-- 뜻이 바뀐 `SPEC §5.N`·`DESIGN §N`을 참조하거나 목적·검증 조건이 바뀐 Task와, 그 Task에 의존하는 뒤쪽 Task를 `[ ]`로 되돌리고 `승인 근거`를 지운다.
+- 뜻이 바뀐 `SPEC §5.N`·`SPEC §3`·`DESIGN §N`을 참조하거나 목적·검증 조건이 바뀐 Task와, 그 Task에 의존하는 뒤쪽 Task를 `[ ]`로 되돌리고 `승인 근거`를 지운다.
 - 영향 범위를 알 수 없으면 모두 되돌린다.
 - Task를 하나라도 되돌리면 README의 `IMPLEMENT`를 `[ ]`로 되돌린다.
 - spec.md를 다시 쓰거나 근거 수정했으면 README의 `DESIGN`을 `[ ]`로 되돌린다.

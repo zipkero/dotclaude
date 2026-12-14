@@ -50,6 +50,22 @@ Claude Code 개인 설정 저장소.
 - 외부 시스템 호출 범위는 각 프로젝트 `CLAUDE.md`의 `## 검증 환경`에 적는다.
 - verify가 판정에 쓴 응답 원본은 main checkout 루트의 `.evidence/`에 남기고 `.git/info/exclude`로 커밋에서 빼며, 자동으로 지워지지 않는다.
 
+## 설정 점검
+`/config-review`는 아래 영역을 순서대로 하나씩 인자로 넘겨 돌린다.
+영역은 §흐름의 단계 순서로 묶었고, 영역 경계를 넘는 참조는 `config-review`가 대상을 가리키는 파일까지 함께 읽어 다룬다.
+
+| 순서 | 영역 | 인자 |
+|---|---|---|
+| 1 | 문서 단계(`/project-init` → `/spec-init` → `/design-init` → `/implement-init`) | `commands/project-init.md commands/spec-init.md commands/design-init.md commands/implement-init.md rules/project-docs.md rules/feature-docs.md rules/requirement-language.md agents/analyzer.md agents/doc-reviewer.md` |
+| 2 | 실행 단계(implement → verify → 커밋, `/implement-loop`) | `skills/implement skills/verify skills/commit-push agents/implementer.md agents/verifier.md commands/implement-loop.md rules/code-common.md rules/go.md rules/csharp.md rules/rust.md` |
+| 3 | 세션 이어가기·분석 | `commands/context-save.md commands/context-restore.md commands/cross-analyze.md commands/explain.md skills/analyze` |
+| 4 | 설정 관리 | `rules/claude-config-authoring.md commands/config-review.md agents/config-reviewer.md README.md` |
+
+- 앞 영역에서 고친 내용이 뒤 영역의 비교 기준이 되고, `README.md`는 앞 영역의 변경을 반영하도록 마지막에 본다.
+- `CLAUDE.md`는 어느 영역에서나 비교 대상으로 함께 읽힌다.
+- 지우자는 근거가 "모델이 원래 한다"뿐인 제안은 글로 판정할 수 없으므로, 승인 전에 `commands/config-review.md` §측정으로 전후를 비교한다.
+- 파일을 더하거나 옮기면 이 표도 고친다.
+
 ## 기계별 설정
 `settings.json`과 토큰은 추적하지 않으므로, 새 기계에서 아래를 한 번 한다.
 - `settings.json`에 `"outputStyle": "Concise"`를 둔다.

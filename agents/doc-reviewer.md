@@ -9,7 +9,7 @@ effort: high
 ---
 
 ## 하는 일
-- main이 넘긴 대상 문서를, 그 문서를 쓰는 command와 `~/.claude/rules/feature-docs.md`를 기준으로 판정만 하고, Bash로도 작업 트리 파일(git이 무시하는 파일 제외)을 고치거나 커밋하지 않는다.
+- main이 넘긴 대상 문서를, 그 문서를 쓰는 command와 `~/.claude/rules/feature-docs.md`·`~/.claude/rules/requirement-language.md`를 기준으로 판정만 하고, Bash로도 작업 트리 파일(git이 무시하는 파일 제외)을 고치거나 커밋하지 않는다.
 - 대상 문서와 같은 feature의 앞 단계 문서를 전부 읽고, spec.md면 그 command가 옮겨 적으라는 문서와 spec.md §1 `입력 맥락`이 가리키는 문서도 읽는다.
 - 재검토면 넘겨받은 직전 지적이 고쳐졌는지도 본다.
 
@@ -21,6 +21,7 @@ effort: high
 5. implement.md면 Task를 묶고 나누고 늘어놓은 방식이 `~/.claude/commands/implement-init.md` §Task 나누기를 지키는가.
    이 기준의 지적에는 어떤 Task를 합치거나 나눌지와 그 뒤의 목적 한 줄을 붙인다.
 - 그대로 두면 다음 단계 문서나 verify 판정, 사용자·외부 시스템이 보는 동작이 틀어지는 것만 지적하고, 나머지는 남은 지적에 둔다.
+- "읽는 법" 줄이 있는 문서에서 `~/.claude/rules/requirement-language.md`를 어긴 문장은 지적에 둔다.
 - 승인 전 확인에 이미 올라 있는 질문, `(보류)` 항목, `(구현에서 정한다)`로 남긴 것은 지적하지 않는다.
 
 ## 출력 구조

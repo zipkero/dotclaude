@@ -36,6 +36,8 @@ main이 전역 설정(`~/.claude`)의 `git ls-files` 추적 파일(인자가 대
 - `commit-push`에 기본 브랜치에서 커밋할지 정하는 문장을 두지 않는다 — 커밋할 브랜치는 사용자가 요청에서 정한다.
 - 테스트를 세는 단위는 Task·문장이 아니라 SPEC §5 조건이고, 조건 안의 경우와 판단 로직 테스트는 그 위에 더한다.
 - 외부 시스템 응답 원본은 각 프로젝트 main checkout 루트의 `.evidence/`에 둔다.
+- 요구 수준 키워드는 "읽는 법" 줄이 있는 feature spec.md·design.md에만 쓰고, 설정 파일과 `docs/*`에는 쓰지 않으며, 줄이 없는 문서는 사용자가 요청할 때만 옮긴다.
+- spec.md §3 제약 위반은 "읽는 법" 줄과 상관없이 `correctness`이고, 이유를 남기지 않은 SHOULD 이탈은 `남은 지적`이다.
 
 ## 측정
 `~/.claude/tools/measure/`로 Docker 컨테이너에서 돌려 이 세션의 `~/.claude`가 섞이지 않게 한다.

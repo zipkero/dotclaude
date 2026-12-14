@@ -14,6 +14,7 @@ Feature directory: $ARGUMENTS
   - design.md §5에 `채택:` 줄이 없거나 `미정`인 Decision Point가 이 feature의 Task 범위를 가른다.
   - 해석에 따라 Task 범위가 달라진다.
   - `SPEC §5.N` 중 매핑되지 않은 것이 있다.
+- analyzer는 spec.md·design.md의 요구 문장을 `~/.claude/rules/requirement-language.md`로 읽는다.
 - 재작성이면 analyzer는 기존 Task의 체크박스와 기록 필드를 옮긴다.
 
 ## implement.md 구조
@@ -26,10 +27,10 @@ Feature directory: $ARGUMENTS
   - 검증 조건:
     - 결과: <마친 뒤 성립해야 하는 동작·출력·상태 | 목적과 동일>
     - 확인: <테스트 | 실행 | 빌드 | lint | diff | 수동 확인>
-  - 참조: SPEC §5.<N> / DESIGN §<N>
+  - 참조: SPEC §5.<N> / SPEC §3 / DESIGN §<N>
 ```
 - 기록 필드(`진행`·`최근 reject`·`승인 근거`·`사용자 확인`·`검증 조건 변경`)는 main이 구현·검증 중에 참조 아래에 더한다.
-- 참조에는 이 Task가 기여하는 `SPEC §5.N`을 하나 이상, 적용되는 설계가 있으면 `DESIGN §N`을 쓴다.
+- 참조에는 이 Task가 기여하는 `SPEC §5.N`을 하나 이상, `결과`에 spec.md §3의 금지를 넣었으면 `SPEC §3`을, 적용되는 설계가 있으면 `DESIGN §N`을 쓴다.
 
 ## Task 나누기
 - Task 하나는 verify 한 번으로 판단하는 단위이며, 같은 확인으로 함께 판정할 수 있는 동작은 한 Task로 묶고 실패 원인을 따로 봐야 할 때만 나눈다.
@@ -37,7 +38,8 @@ Feature directory: $ARGUMENTS
 - `확인`은 목적의 동작을 직접 돌려 보는 방법으로 고르고, 빌드·lint·diff만으로 끝내는 건 동작이 바뀌지 않는 Task뿐이다.
 - 각 `SPEC §5.N`마다 매핑된 Task 중 하나 이상은 `확인`을 저장소에 남는 테스트로 하고, 예외는 아래 수동 확인 대상뿐이다.
 - `결과`에는 참조한 `SPEC §5.N`마다, 기대 결과가 서로 다른 입력·상태 중 이 Task의 구현이 틀리면 기대와 어긋나는 것을 spec.md·design.md가 정한 기대 결과와 함께 적는다.
-- 문서로 기대 결과가 정해지지 않는 입력·상태는, `SPEC §5.N`이 성립하는지가 갈리면 선택지와 함께 main에 돌려주고, 아니면 `(구현에서 정한다)`로 남긴다.
+- 문서로 기대 결과가 정해지지 않는 입력·상태는, `SPEC §5.N`이 성립하는지나 spec.md §3·design.md 지켜야 할 결정의 MUST·MUST NOT을 지키는지가 갈리면 선택지와 함께 main에 돌려주고, 아니면 `(구현에서 정한다)`로 남긴다.
+- spec.md §3과 design.md 지켜야 할 결정의 MUST NOT 문장은, 그 금지를 깨뜨릴 수 있는 코드를 처음 만드는 Task의 `결과`에 그 일이 일어나지 않음을 확인하는 줄로 한 번 넣는다.
 - main은 돌려받은 입력·상태에 대한 사용자 답을 `~/.claude/rules/feature-docs.md` §작성 후 검토 전에 `결과`에 더한다.
 - spec.md §3에 사용자가 지정한 검증 방법은 관련 Task의 `확인`에 넣는다.
 - 수동 확인은 이 머신에서 돌릴 수 있는 대안 환경(Docker, 사본 실행, 프로젝트 `CLAUDE.md` §검증 환경이 허용한 호출 등)으로도 볼 수 없어 사람이 봐야 하는 것에만 쓴다.
