@@ -14,7 +14,6 @@ Feature directory: $ARGUMENTS
   - design.md §5에 `채택:` 줄이 없거나 `미정`인 Decision Point가 이 feature의 Task 범위를 가른다.
   - 해석에 따라 Task 범위가 달라진다.
   - `SPEC §5.N` 중 매핑되지 않은 것이 있다.
-- analyzer는 spec.md·design.md의 요구 문장을 `~/.claude/rules/requirement-language.md`로 읽는다.
 - 재작성이면 analyzer는 기존 Task의 체크박스와 기록 필드를 옮긴다.
 
 ## implement.md 구조
