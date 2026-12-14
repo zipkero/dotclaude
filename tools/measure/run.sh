@@ -21,7 +21,7 @@ else
   set --
 fi
 
-abs() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else (cd "$1" && pwd); fi; }
+abs() { if command -v cygpath >/dev/null 2>&1; then cygpath -m -a "$1"; else (cd "$1" && pwd); fi; }
 home=$(abs "$run/home/.claude"); work=$(abs "$run/work")
 
 # CLAUDE_CONFIG_DIR을 지정해 .claude.json도 마운트한 설정 폴더 안에 두어, --resume 턴에서도 남게 한다.
