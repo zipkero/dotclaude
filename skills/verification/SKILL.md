@@ -1,5 +1,5 @@
 ---
-name: verify
+name: verification
 description: >-
   Judge whether the most recent implement Task (or a Per-Request change) satisfies its verification criteria, and whether any spec.md §5
   criteria completed by this Task actually hold. Returns approved/rejected with evidence.
@@ -27,7 +27,7 @@ description: >-
 - `.evidence/`가 `git check-ignore`로 무시되지 않으면 처음 저장하기 전에 `.git/info/exclude`에 더한다.
 - 프로젝트 검증 명령(출처는 `~/.claude/skills/implement/SKILL.md` §코드와 테스트)의 build·typecheck·lint를 직접 돌린다.
 - `sh ~/.claude/tools/diff-suspects.sh [<커밋 범위의 시작 커밋>]`를 돌리고, 나온 줄마다 실패를 가리거나 테스트 입력에서만 다르게 동작하는 변경인지 판단해 근거에 적는다.
-- 테스트는 바뀐 코드와 테스트가 닿는 범위만 돌리고, 좁힐 수 없거나 Phased에서 이 Task가 마지막 Task이면 전체를 돌리며, 마지막 Task의 전체 테스트에서 바꾸기 전 코드는 이 feature의 첫 Task를 구현하기 전 커밋이다.
+- 테스트는 바뀐 코드와 테스트가 닿는 범위만 돌리고, 좁힐 수 없거나 Phased에서 이 Task가 마지막 Task이면 전체를 돌리며, 마지막 Task의 전체 테스트 실패가 이번 변경과 무관한지는 이 feature의 첫 Task를 구현하기 전 커밋에서 가린다.
 - 마지막 Task는 이 Task를 `[x]`로 바꾸면 남는 `[ ]` Task가 없거나, 남는 Task가 모두 다른 Task에서 확인한 동작을 다른 OS·실기기에서 수동으로 다시 보는 것뿐인 Task다.
 - 이번 변경에서 쓰거나 고친 테스트는 `결과`가 말하는 동작을 정하는 코드 한 곳마다, 그곳만 틀리게 바꾸는 변경이 들어오면 실패하는지 assertion과 대상 코드를 읽어 판단하고, 읽어서 판단할 수 없을 때만 작업 트리 밖 사본에 그 변경을 넣어 돌려 본다.
 - 판단 로직(규칙·계산·상태 전이)을 바꾼 변경은 spec.md·design.md·요청이 기대 결과를 정한 입력 중 테스트에 없는 것을 하나 이상 골라 직접 돌려 본다.
@@ -38,7 +38,7 @@ description: >-
 1. 검증 조건과 별개로, Task 목적이 말하는 동작이 실제로 되는가.
 2. 검증 조건을 채우는가.
 3. spec.md의 완료 조건·제약·제외 범위, design.md의 지켜야 할 결정(Per-Request는 `docs/design.md`의 모듈 경계·의존 방향·외부 계약·불변 조건), 기존 모듈 경계와 의존 방향을 지키는가.
-   - "읽는 법" 줄이 있는 문서는 `~/.claude/rules/requirement-language.md`로 읽고, 그 문서의 MAY 문장은 판정하지 않는다.
+   - "읽는 법" 줄이 있는 문서는 `~/.claude/rules/requirement-language.md`로 읽는다.
    - spec.md의 SHOULD 문장을 따르지 않았는데 직전 `implement`의 접근 이탈에 그 이유가 없으면 `남은 지적`으로 적는다.
    - 직전 `implement`의 접근 이탈마다 원래 방식이 지키던 성질이 유지되는가.
 4. Phased에서는 이 Task를 `[x]`로 바꾸면 매핑된 Task가 모두 `[x]`가 되는 `SPEC §5.N`마다, 매핑된 Task들의 변경을 합쳐 그 조건이 성립하는지 본다.
@@ -79,8 +79,7 @@ description: >-
 
 ## reject 분류
 - `correctness`: 다음 중 하나다.
-  - 실제로 생길 수 있는 입력·상태에서 목적·검증 조건·완료 조건이 깨지고, 그 근거를 적을 수 있다.
-  - 실제로 생길 수 있는 입력·상태에서 spec.md §3 제약 중 SHOULD 문장이 아닌 것이 깨지고, 그 근거를 적을 수 있다.
+  - 실제로 생길 수 있는 입력·상태에서 spec.md §3 제약 중 SHOULD 문장이 아닌 것이나 목적·검증 조건·완료 조건이 깨지고, 그 근거를 적을 수 있다.
   - `확인`이 테스트인 Phased Task에서, `결과`가 말하는 동작을 정하는 코드 한 곳만 틀리게 바꾸는 변경을 넣어도 테스트가 모두 통과하는 곳이 하나라도 있다.
   - 공개 식별자의 주석이 반환값·에러·nil·동시성 같은 계약을 코드와 다르게 말해, 그 식별자를 부르는 코드가 틀리게 동작한다.
   - 이번 변경이, 아직 남아 있는 동작에 대한 검사를 빼거나 그 동작이 틀려도 통과하게 바꿨다.
@@ -100,7 +99,7 @@ main이 하는 일이며, Per-Request는 rejected의 마지막 항목만 따른�
 - 사용자 확인
   - `미확인` 항목을 사용자에게 묻되, 매핑 누락은 `~/.claude/commands/implement-init.md` §매핑의 세 선택지로, `대체`는 바꾼 수단을 받아들일지로 묻는다.
   - 답을 받으면 그 항목을 `승인 근거`에서 지우고 답대로 반영한 뒤(확인 결과는 `사용자 확인: <결과>`, 받아들인 `대체`는 `검증 조건 변경`) 위 README 단계를 다시 보고, 고친 feature 문서를 한 커밋에 싣는다.
-  - 확인 결과가 기대와 다르거나 `대체`를 받아들이지 않으면 반영하지 않고 그 Task를 대상으로 `verify`를 다시 부른다(재검증).
+  - 확인 결과가 기대와 다르거나 `대체`를 받아들이지 않으면 반영하지 않고 그 Task를 대상으로 `verification`을 다시 부른다(재검증).
 - rejected
   - 참조 아래에 `- 최근 reject: <분류> — <문제 한 줄, evidence면 해소 조건>`을 쓰거나 고치고 체크박스는 `[ ]`로 둔다.
   - `원인 Task`마다 같은 `최근 reject` 줄을 쓴다.

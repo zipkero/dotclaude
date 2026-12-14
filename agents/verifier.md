@@ -5,7 +5,7 @@ description: >-
   Returns approved/rejected with evidence.
 disallowedTools: Write, Edit, NotebookEdit
 skills:
-  - verify
+  - verification
 model: opus
 effort: high
 ---

@@ -12,11 +12,11 @@ Claude Code 개인 설정 저장소.
 - skill은 방법, agent는 컨텍스트를 아끼려고 따로 떼어 맡기는 실행자, command는 산출물 형식과 사용자가 직접 부르는 절차다(`rules/claude-config-authoring.md`).
 
 ## 흐름
-- **Phased**: `/spec-init → /design-init → /implement-init → implement → verify`
-  문서 단계는 slash command, `implement`·`verify`는 자연어로 부르고, 남은 Task는 `/implement-loop`로 이어서 돌릴 수 있다.
+- **Phased**: `/spec-init → /design-init → /implement-init → implement → verification`
+  문서 단계는 slash command, `implement`·`verification`은 자연어로 부르고, 남은 Task는 `/implement-loop`로 이어서 돌릴 수 있다.
   각 문서 단계는 끝나기 전에 doc-reviewer와 main이 검토하고, 작성 단계 결함이면 그 문서를 쓰거나 고친 쪽이 최대 2회 고친다(`rules/feature-docs.md` §작성 후 검토).
   새 프로젝트는 먼저 `/project-init`으로 루트 문서와 마일스톤을 만든다.
-- **Per-Request**: `prompt → implement`, `verify`는 사용자가 요청할 때 부르고 feature 문서는 만들지 않는다.
+- **Per-Request**: `prompt → implement`, `verification`은 사용자가 요청할 때 부르고 feature 문서는 만들지 않는다.
 - Phased를 권하는 기준은 `CLAUDE.md` §phase 제어, 지금 어느 쪽인지는 `implement` skill §컨텍스트 로딩이 정하고, `analyze`·`/explain`은 어디서든 부른다.
 
 ## 구조
@@ -36,7 +36,7 @@ Claude Code 개인 설정 저장소.
 | `commands/context-save.md` · `context-restore.md` | `CONTEXT.md` 저장·복원 |
 | `commands/explain.md` | 개념·쓰임·설계 판단 설명, 요청 시 `docs/explain/` HTML |
 | `skills/analyze` | 원인 분석·선택지 비교 |
-| `skills/implement` · `verify` | 구현 / 판정과 판정 뒤 기록 |
+| `skills/implement` · `verification` | 구현 / 판정과 판정 뒤 기록 |
 | `skills/commit-push` | 스테이징·커밋·푸시 |
 | `rules/` | `paths`에 맞는 파일을 다룰 때 읽는 언어별·문서별 기준 |
 | `tools/diff-suspects.sh` | verify가 diff에서 실패를 가리거나 테스트 입력에서만 다르게 동작하는 변경일 수 있는 줄(종류는 스크립트 머리 주석)을 찾는 스크립트 |
@@ -57,7 +57,7 @@ Claude Code 개인 설정 저장소.
 | 순서 | 영역 | 인자 |
 |---|---|---|
 | 1 | 문서 단계(`/project-init` → `/spec-init` → `/design-init` → `/implement-init`) | `commands/project-init.md commands/spec-init.md commands/design-init.md commands/implement-init.md rules/project-docs.md rules/feature-docs.md rules/requirement-language.md agents/analyzer.md agents/doc-reviewer.md` |
-| 2 | 실행 단계(implement → verify → 커밋, `/implement-loop`) | `skills/implement skills/verify skills/commit-push agents/implementer.md agents/verifier.md commands/implement-loop.md rules/code-common.md rules/go.md rules/csharp.md rules/rust.md` |
+| 2 | 실행 단계(implement → verification → 커밋, `/implement-loop`) | `skills/implement skills/verification skills/commit-push agents/implementer.md agents/verifier.md commands/implement-loop.md rules/code-common.md rules/go.md rules/csharp.md rules/rust.md` |
 | 3 | 세션 이어가기·분석 | `commands/context-save.md commands/context-restore.md commands/cross-analyze.md commands/explain.md skills/analyze` |
 | 4 | 설정 관리 | `rules/claude-config-authoring.md commands/config-review.md agents/config-reviewer.md README.md` |
 

@@ -7,13 +7,13 @@ disable-model-invocation: true
 Feature directory: $ARGUMENTS
 
 ## 역할
-- main이 `implement` → `verify` → `~/.claude/skills/verify/SKILL.md` §verify 후처리를 반복하고, 문서는 그 후처리와 `~/.claude/skills/implement/SKILL.md` §완료가 고치는 것 말고는 만들거나 고치지 않는다.
+- main이 `implement` → `verification` → `~/.claude/skills/verification/SKILL.md` §verify 후처리를 반복하고, 문서는 그 후처리와 `~/.claude/skills/implement/SKILL.md` §완료가 고치는 것 말고는 만들거나 고치지 않는다.
 
 ## 루프
 1. 위에서부터 이번 루프에서 미루지 않은 첫 `[ ]` Task를 잡고, 없으면 끝낸다.
    `확인`이 다른 Task에서 이미 확인한 동작을 다른 OS·실기기에서 수동으로 다시 보는 것뿐인 Task는 미뤄 두고 §보고에 모은다.
 2. `implement`를 돌린다.
-3. `verify`를 돌린다.
+3. `verification`을 돌린다.
 4. `approved`면 후처리를 하고 1로 돌아가며, 후처리의 사용자 확인은 묻지 않고 §보고로 미룬다.
    `rejected`면 후처리를 하고 §재시도로 간다.
 
@@ -30,7 +30,7 @@ Feature directory: $ARGUMENTS
 - 동작 — `SPEC §5.N`마다 성립 여부와 확인한 방법(`승인 근거` 인용)
 - 구조 — 구현된 design.md §1·§2의 요지와 링크
 - AI가 정한 결정 — 접근 이탈마다 결정, 이유, 버린 대안, `file:line`
-- 검증 — 마지막 Task verify의 전체 테스트와 통합 판정(`~/.claude/skills/verify/SKILL.md` §판단 기준 5) 결과
+- 검증 — 마지막 Task verify의 전체 테스트와 통합 판정(`~/.claude/skills/verification/SKILL.md` §판단 기준 5) 결과
 
 그 뒤에 아래 항목을 쓴다.
 1. 이번 루프에서 `[x]`가 된 Task
