@@ -39,6 +39,8 @@ Claude Code 개인 설정 저장소.
 | `skills/implement` · `verification` | 구현 / 판정과 판정 뒤 기록 |
 | `skills/commit-push` | 스테이징·커밋·푸시 |
 | `rules/` | `paths`에 맞는 파일을 다룰 때 읽는 언어별·문서별 기준 |
+| `hooks/block-secret-config.sh` | 비밀값이 든 설정 파일의 내용을 출력하는 도구 호출을 막는 `PreToolUse` hook(등록은 §기계별 설정) |
+| `hooks/config-keys.sh` | 위 hook이 막는 파일에서 값을 가리고 키 구조만 출력하는 스크립트 |
 | `tools/diff-suspects.sh` | verify가 diff에서 실패를 가리거나 테스트 입력에서만 다르게 동작하는 변경일 수 있는 줄(종류는 스크립트 머리 주석)을 찾는 스크립트 |
 | `tools/measure/` | `config-review` 적용 전후 판을 Docker 컨테이너에서 돌리는 측정 도구(토큰은 §기계별 설정)와, 판 폴더·실사용 세션 기록의 verifier·doc-reviewer 판정 집계(`review_stats.py`) |
 
@@ -59,7 +61,7 @@ Claude Code 개인 설정 저장소.
 | 1 | 문서 단계(`/project-init` → `/spec-init` → `/design-init` → `/implement-init`) | `commands/project-init.md commands/spec-init.md commands/design-init.md commands/implement-init.md rules/project-docs.md rules/feature-docs.md rules/requirement-language.md agents/analyzer.md agents/doc-reviewer.md` |
 | 2 | 실행 단계(implement → verification → 커밋, `/implement-loop`) | `skills/implement skills/verification skills/commit-push agents/implementer.md agents/verifier.md commands/implement-loop.md rules/code-common.md rules/go.md rules/csharp.md rules/rust.md` |
 | 3 | 세션 이어가기·분석 | `commands/context-save.md commands/context-restore.md commands/cross-analyze.md commands/explain.md skills/analyze` |
-| 4 | 설정 관리 | `rules/claude-config-authoring.md commands/config-review.md agents/config-reviewer.md README.md` |
+| 4 | 설정 관리 | `rules/claude-config-authoring.md commands/config-review.md agents/config-reviewer.md hooks README.md` |
 
 - 앞 영역에서 고친 내용이 뒤 영역의 비교 기준이 되고, `README.md`는 앞 영역의 변경을 반영하도록 마지막에 본다.
 - `CLAUDE.md`는 어느 영역에서나 비교 대상으로 함께 읽힌다.
@@ -70,4 +72,13 @@ Claude Code 개인 설정 저장소.
 - `settings.json`에 `"outputStyle": "Concise"`를 둔다.
 - `settings.json`에 `"attribution": {"commit": ""}`를 둔다(하네스가 `Co-Authored-By` 줄을 요구하지 않게).
 - Windows에서는 `settings.json`의 `env`에 `"PYTHONUTF8": "1"`을 둔다(Python 기본 출력이 cp949라 한글이나 기호를 출력하다 실패하지 않게).
+- `settings.json`의 `hooks.PreToolUse` 배열에 아래 항목을 더하고 `jq`를 설치한다(`jq`가 없으면 hook이 Bash·PowerShell·Grep·Read 호출을 모두 막는다).
+  ```json
+  {
+    "matcher": "Bash|PowerShell|Grep|Read",
+    "hooks": [
+      {"type": "command", "command": "sh \"$HOME/.claude/hooks/block-secret-config.sh\"", "timeout": 10}
+    ]
+  }
+  ```
 - `config-review` 측정을 돌릴 기계는 `claude setup-token`으로 받은 토큰을 `~/.config/claude/review-token`에 저장한다.
