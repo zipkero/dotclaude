@@ -69,4 +69,5 @@ Claude Code 개인 설정 저장소.
 `settings.json`과 토큰은 추적하지 않으므로, 새 기계에서 아래를 한 번 한다.
 - `settings.json`에 `"outputStyle": "Concise"`를 둔다.
 - `settings.json`에 `"attribution": {"commit": ""}`를 둔다(하네스가 `Co-Authored-By` 줄을 요구하지 않게).
+- Windows에서는 `settings.json`의 `env`에 `"PYTHONUTF8": "1"`을 둔다(Python 기본 출력이 cp949라 한글이나 기호를 출력하다 실패하지 않게).
 - `config-review` 측정을 돌릴 기계는 `claude setup-token`으로 받은 토큰을 `~/.config/claude/review-token`에 저장한다.
