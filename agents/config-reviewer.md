@@ -3,7 +3,7 @@ name: config-reviewer
 description: >-
   Independent reviewer for /config-review proposals, without conversation context. Checks each proposal against the source, its commit
   history, the same sentence in other files, and session records, and returns a verdict per proposal.
-disallowedTools: Write, Edit, NotebookEdit
+disallowedTools: Agent, Write, Edit, NotebookEdit
 model: opus
 effort: high
 ---

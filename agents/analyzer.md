@@ -3,6 +3,7 @@ name: analyzer
 description: >-
   Runs an independent analysis (analyze skill) when the user asks for one, and writes design.md for /design-init and implement.md
   for /implement-init. Returns a summary for main to review.
+disallowedTools: Agent
 skills:
   - analyze
 effort: high
