@@ -12,10 +12,14 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8")
 
 
+def cut(s, n):
+    return s if len(s) <= n else f"{s[:n]}… (+{len(s) - n}자)"
+
+
 def target(c):
     i = c.get("input", {})
     v = i.get("file_path") or i.get("skill") or i.get("subagent_type") or i.get("command") or i.get("pattern") or ""
-    return str(v).replace("\n", " ")[:80]
+    return cut(str(v).replace("\n", " "), 80)
 
 
 def tool_uses(path):
@@ -72,7 +76,9 @@ for run in sys.argv[1:]:
     sub_logs = [p for p in subs if p.endswith(".jsonl")]
     text = open(main, encoding="utf-8").read()
     results = [json.load(open(p, encoding="utf-8")) for p in turns]
-    cost = sum(x.get("total_cost_usd", 0) for x in results)
+    # Claude Code 2.1.277부터 --resume한 턴의 total_cost_usd에는 앞 턴 비용이 들어 있어, 더하지 않고 가장 큰 값을 쓴다(크래시한 턴은 0을 낼 수 있다).
+    cost = max(x.get("total_cost_usd", 0) for x in results)
+    failed = [f"{os.path.basename(p)}:{x.get('subtype')}" for p, x in zip(turns, results) if x.get("is_error") or x.get("subtype") != "success"]
     num_turns = sum(x.get("num_turns", 0) for x in results)
     by_agent = collections.defaultdict(lambda: dict.fromkeys(KEYS, 0))
     for p, kind in [(main, "main")] + [(p, agent_type(p)) for p in sub_logs]:
@@ -86,8 +92,10 @@ for run in sys.argv[1:]:
     print(f"num_turns {num_turns} cost ${cost:.2f} tools {total_calls} subagents {agent_types}")
     for kind, u in sorted(by_agent.items()):
         print(f"  {kind}: " + " ".join(f"{k} {u[k]}" for k in KEYS))
+    if failed:
+        print("실패한 턴:", failed, "— 완료된 판과 비교하지 않는다")
     print("CLAUDE.md loaded:", "Contents of /home/node/.claude/CLAUDE.md" in text)
     for call in main_calls:
         print("  ", call)
     print("changed:", [s for s in status if s])
-    print((r.get("result") or "")[:600])
+    print(cut(r.get("result") or "\n".join(r.get("errors") or []), 600))
