@@ -40,7 +40,6 @@ Feature directory: $ARGUMENTS
 - `결과`에는 참조한 `SPEC §5.N`마다, 기대 결과가 서로 다른 입력·상태 중 이 Task의 구현이 틀리면 기대와 어긋나는 것을 spec.md·design.md가 정한 기대 결과와 함께 적는다.
 - 문서로 기대 결과가 정해지지 않는 입력·상태는, `SPEC §5.N`이 성립하는지나 spec.md §3·design.md 지켜야 할 결정의 MUST·MUST NOT을 지키는지가 갈리면 선택지와 함께 main에 돌려주고, 아니면 `(구현에서 정한다)`로 남긴다.
 - spec.md §3과 design.md 지켜야 할 결정의 MUST NOT 문장은, 그 금지를 깨뜨릴 수 있는 코드를 처음 만드는 Task의 `결과`에 그 일이 일어나지 않음을 확인하는 줄로 한 번 넣는다.
-- main은 돌려받은 입력·상태에 대한 사용자 답을 `~/.claude/rules/feature-docs.md` §작성 후 검토 전에 `결과`에 더한다.
 - spec.md §3에 사용자가 지정한 검증 방법은 관련 Task의 `확인`에 넣는다.
 - 수동 확인은 이 머신에서 돌릴 수 있는 대안 환경(Docker, 사본 실행, 프로젝트 `CLAUDE.md` §검증 환경이 허용한 호출 등)으로도 볼 수 없어 사람이 봐야 하는 것에만 쓴다.
 - 회귀 테스트는 기존 동작을 바꾸거나 기존 동작이 의존하는 코드를 고치는 Task의 `확인`에만 넣는다.
@@ -55,5 +54,6 @@ Feature directory: $ARGUMENTS
 - 매핑되지 않은 조건은 main이 새 Task 추가 / §5에서 철회 / §4 제외 범위로 보류 중 무엇으로 할지 사용자에게 묻는다.
 
 ## main 마무리
+- main은 돌려받은 입력·상태에 대한 사용자 답을 `~/.claude/rules/feature-docs.md` §작성 후 검토 전에 `결과`에 더한다.
 - `~/.claude/rules/feature-docs.md` §작성 후 검토를 통과하면 README의 `IMPLEMENT` 체크박스는 그대로 두고, 작업 히스토리에 `- <yyyy-MM-dd>: IMPLEMENT 체크리스트 작성`을 더한다(재작성이면 `~/.claude/rules/feature-docs.md` §재작성 시 승인 취소).
 - 다음 단계는 한 Task씩 `implement`를 부르거나 `/implement-loop <feature-dir>`를 돌리는 것이다.

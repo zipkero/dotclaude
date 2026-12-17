@@ -14,14 +14,15 @@ Feature name: $ARGUMENTS
 - ROADMAP 마일스톤 작업은 마일스톤 하나를 feature 하나로 한다.
 - 인자가 기존 `features/<feature-dir>`이거나 같은 `<feature-name>` 폴더가 있으면 그 폴더를 쓴다.
 - spec.md가 이미 있으면 `~/.claude/rules/feature-docs.md` §재작성 시 승인 취소를 따른다.
-- spec.md를 쓰면 `~/.claude/rules/feature-docs.md` §작성 후 검토를 마친 뒤 README.md를 만들거나 고친다.
+- spec.md를 쓰면 `~/.claude/rules/feature-docs.md` §작성 후 검토를 마친 뒤 README.md를 만들거나, 이미 있으면 고친다.
 
 ## 요구사항 정리
 - 프로젝트 루트 문서와 사용자가 알려 준 문서의 이 feature에 걸리는 동작·제약과, 같은 feature design.md의 사용자 결정을 spec.md만 읽어도 알 수 있게 옮겨 적는다.
 - §5 완료 조건에는 §2의 목표와 품질·규모 수준마다 이뤘는지 판정하는 데 필요한 조건만 두고, 이번 변경으로 바뀌지 않는 기존 동작·제약은 §3에 둔다.
 - 요구사항에는 문서에 확정으로 적혔거나 사용자가 확정한 것만 넣고, 사용자가 확정한 구현 방향은 §3 제약에 둔다.
 - 요구 문장은 `~/.claude/rules/requirement-language.md` §적용 범위에 따라 쓴다.
-- `ROADMAP.md` §미결정 사항 중 이 feature가 정해야 하는 항목, 조사하다 새로 발견한 문제·위험, 해석에 따라 §5 범위가 달라지는 요청 표현은 본문 대신 승인 전 확인에 질문으로 올린다.
+- `ROADMAP.md` §미결정 사항 중 이 feature가 정해야 하는 항목은 쓰기 전에 사용자에게 묻는다.
+- 조사하다 새로 발견한 문제·위험은 본문 대신 승인 전 확인에 질문으로 올린다.
 
 ## spec.md 구조
 ```markdown
@@ -54,7 +55,6 @@ Feature name: $ARGUMENTS
 - `SPEC §5.N` 번호는 design.md가 생긴 뒤 바꾸지 않으며, 새 조건은 다음 번호로 더하고 뺄 조건은 `[철회] <이유>`로 바꾼다.
 
 ## README.md 구조
-이미 있으면 새로 만들지 않는다.
 ```markdown
 # <feature-name>
 

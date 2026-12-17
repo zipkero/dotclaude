@@ -11,7 +11,7 @@ paths:
 # Claude Code 설정 파일 작성 기준
 
 - 본문은 한국어, frontmatter `name`·`description`은 영어로 쓰고, Markdown은 한 줄에 한 문장을 쓴다.
-- 따로 어길 수 있는 지시는 항목을 나누고, 경계·예외·대신 할 행동처럼 떼면 뜻이 바뀌는 것은 한 항목에 둔다.
+- 새로 쓰거나 뜻을 고치는 지시는 따로 어길 수 있으면 항목을 나누고, 경계·예외·대신 할 행동처럼 떼면 뜻이 바뀌는 것은 한 항목에 둔다.
 - 일하는 방법은 skill, 따로 떼어 맡기는 실행자는 agent, 산출물 형식과 사용자가 직접 부르는 절차는 command에 둔다.
 - agent는 `skills:`로 짝 skill을 불러오고, 그 skill의 절차를 agent 본문에 다시 적지 않는다.
 - 판단만 하는 agent·command·skill은 Bash로도 작업 트리 파일(git이 무시하는 파일 제외)을 고치지 않는다고 본문이나 짝 skill에 적고, agent와 판단 뒤 턴이 끝나는 command는 `disallowedTools`·`disallowed-tools`로도 쓰기 도구를 막는다.
