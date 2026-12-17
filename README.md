@@ -59,9 +59,9 @@ Claude Code 개인 설정 저장소.
 | 순서 | 영역 | 인자 |
 |---|---|---|
 | 1 | 문서 단계(`/project-init` → `/spec-init` → `/design-init` → `/implement-init`) | `commands/project-init.md commands/spec-init.md commands/design-init.md commands/implement-init.md rules/project-docs.md rules/feature-docs.md rules/requirement-language.md agents/analyzer.md agents/doc-reviewer.md` |
-| 2 | 실행 단계(implement → verification → 커밋, `/implement-loop`) | `skills/implement skills/verification skills/commit-push agents/implementer.md agents/verifier.md commands/implement-loop.md rules/code-common.md rules/go.md rules/csharp.md rules/rust.md` |
+| 2 | 실행 단계(implement → verification → 커밋, `/implement-loop`) | `skills/implement skills/verification skills/commit-push agents/implementer.md agents/verifier.md commands/implement-loop.md rules/code-common.md rules/go.md rules/csharp.md rules/rust.md tools/diff-suspects.sh` |
 | 3 | 세션 이어가기·분석 | `commands/context-save.md commands/context-restore.md commands/cross-analyze.md commands/explain.md skills/analyze` |
-| 4 | 설정 관리 | `rules/claude-config-authoring.md commands/config-review.md agents/config-reviewer.md hooks README.md` |
+| 4 | 설정 관리 | `rules/claude-config-authoring.md commands/config-review.md agents/config-reviewer.md hooks tools/measure README.md` |
 
 - 앞 영역에서 고친 내용이 뒤 영역의 비교 기준이 되고, `README.md`는 앞 영역의 변경을 반영하도록 마지막에 본다.
 - `CLAUDE.md`는 어느 영역에서나 비교 대상으로 함께 읽힌다.
@@ -77,8 +77,9 @@ Claude Code 개인 설정 저장소.
   {
     "matcher": "Bash|PowerShell|Grep|Read",
     "hooks": [
-      {"type": "command", "command": "sh \"$HOME/.claude/hooks/block-secret-config.sh\"", "timeout": 10}
+      {"type": "command", "command": "sh \"$HOME/.claude/hooks/block-secret-config.sh\"", "timeout": 10, "onFailure": "block"}
     ]
   }
   ```
+- `settings.json`의 `permissions.deny`에 `Read(//**/.env)`, `Read(//**/.env.local)`, `Read(//**/.env.*.local)`, `Read(//**/*.pem)`, `Read(//**/appsettings*.json)`, `Read(//**/worker.config*.json)`, `Read(//**/ServiceExchange*.json)`, `Read(//**/[Ww]eb*.config)`를 둔다(hook은 파일 이름 없이 폴더를 훑는 Grep을 보지 않는다).
 - `config-review` 측정을 돌릴 기계는 `claude setup-token`으로 받은 토큰을 `~/.config/claude/review-token`에 저장한다.
