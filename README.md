@@ -17,7 +17,7 @@ Claude Code 개인 설정 저장소.
   각 문서 단계는 끝나기 전에 doc-reviewer와 main이 검토하고, 작성 단계 결함이면 그 문서를 쓰거나 고친 쪽이 최대 2회 고친다(`rules/feature-docs.md` §작성 후 검토).
   새 프로젝트는 먼저 `/project-init`으로 루트 문서와 마일스톤을 만든다.
 - **Per-Request**: `prompt → implement`, `verification`은 사용자가 요청할 때 부르고 feature 문서는 만들지 않는다.
-- Phased를 권하는 기준은 `CLAUDE.md` §phase 제어, 지금 어느 쪽인지는 `implement` skill §컨텍스트 로딩이 정하고, `analyze`·`/explain`은 어디서든 부른다.
+- Phased를 권하는 기준은 `CLAUDE.md` §phase 제어, 지금 어느 쪽인지는 `implement` skill §컨텍스트 로딩이 정하고, `analyze`·`/explain`·`/grill-me`는 어디서든 부른다.
 
 ## 구조
 | 경로 | 내용 |
@@ -36,6 +36,7 @@ Claude Code 개인 설정 저장소.
 | `commands/context-save.md` · `context-restore.md` | `CONTEXT.md` 저장·복원 |
 | `commands/explain.md` | 개념·쓰임·설계 판단 설명, 요청 시 `docs/explain/` HTML |
 | `skills/analyze` | 원인 분석·선택지 비교 |
+| `skills/grill-me` | 작업의 빈 곳·문제점을 질문으로 짚어 사용자와 결정을 맞추기 |
 | `skills/implement` · `verification` | 구현 / 판정과 판정 뒤 기록 |
 | `skills/commit-push` | 스테이징·커밋·푸시 |
 | `rules/` | `paths`에 맞는 파일을 다룰 때 읽는 언어별·문서별 기준 |
@@ -45,7 +46,7 @@ Claude Code 개인 설정 저장소.
 | `tools/measure/` | `config-review` 적용 전후 판을 Docker 컨테이너에서 돌리는 측정 도구(토큰은 §기계별 설정)와, 판 폴더·실사용 세션 기록의 verifier·doc-reviewer 판정 집계(`review_stats.py`) |
 
 ## 운영 메모
-- `project-init`·`implement-loop`·`config-review`·`cross-analyze`·`explain`은 `disable-model-invocation: true`라 사용자가 직접 부를 때만 돈다.
+- `project-init`·`implement-loop`·`config-review`·`cross-analyze`·`explain`·`grill-me`는 `disable-model-invocation: true`라 사용자가 직접 부를 때만 돈다.
 - `context-restore`·`cross-analyze`·`config-review`는 `disallowed-tools`로 쓰기 도구를 막지만 Bash와 subagent에는 걸리지 않으므로 본문에도 적는다.
 - `rules/`는 작업 디렉토리 안 파일에만 걸리고, `paths` 외 필드는 무시되어 `paths` 대신 `globs`를 쓰면 항상 로드된다(공식 문서 memory §Rule frontmatter reference).
 - `.gitignore`는 허용 목록 방식이며 `features/`, 세션 데이터, credential, 기계마다 다른 `settings.json`은 추적하지 않는다.
@@ -60,7 +61,7 @@ Claude Code 개인 설정 저장소.
 |---|---|---|
 | 1 | 문서 단계(`/project-init` → `/spec-init` → `/design-init` → `/implement-init`) | `commands/project-init.md commands/spec-init.md commands/design-init.md commands/implement-init.md rules/project-docs.md rules/feature-docs.md rules/requirement-language.md agents/analyzer.md agents/doc-reviewer.md` |
 | 2 | 실행 단계(implement → verification → 커밋, `/implement-loop`) | `skills/implement skills/verification skills/commit-push agents/implementer.md agents/verifier.md commands/implement-loop.md rules/code-common.md rules/go.md rules/csharp.md rules/rust.md tools/diff-suspects.sh` |
-| 3 | 세션 이어가기·분석 | `commands/context-save.md commands/context-restore.md commands/cross-analyze.md commands/explain.md skills/analyze` |
+| 3 | 세션 이어가기·분석 | `commands/context-save.md commands/context-restore.md commands/cross-analyze.md commands/explain.md skills/analyze skills/grill-me` |
 | 4 | 설정 관리 | `rules/claude-config-authoring.md commands/config-review.md agents/config-reviewer.md hooks tools/measure README.md` |
 
 - 앞 영역에서 고친 내용이 뒤 영역의 비교 기준이 되고, `README.md`는 앞 영역의 변경을 반영하도록 마지막에 본다.
