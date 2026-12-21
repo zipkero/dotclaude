@@ -34,7 +34,7 @@ Claude Code 개인 설정 저장소.
 | `commands/config-review.md` | 전역 설정 점검 |
 | `commands/cross-analyze.md` | N개 agent 교차검증 분석 |
 | `commands/context-save.md` · `context-restore.md` | `CONTEXT.md` 저장·복원 |
-| `commands/explain.md` | 개념·쓰임·설계 판단 설명, 요청 시 `docs/explain/` HTML |
+| `commands/explain.md` | 개념·쓰임·설계 판단 설명 |
 | `skills/analyze` | 원인 분석·선택지 비교 |
 | `skills/grill-me` | 작업의 빈 곳·문제점을 질문으로 짚어 사용자와 결정을 맞추기 |
 | `skills/implement` · `verification` | 구현 / 판정과 판정 뒤 기록 |
