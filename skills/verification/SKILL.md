@@ -102,5 +102,5 @@ main이 하는 일이며, Per-Request는 rejected의 마지막 항목만 따른�
 - rejected
   - 참조 아래에 `- 최근 reject: <분류> — <문제 한 줄, evidence면 해소 조건>`을 쓰거나 고치고 체크박스는 `[ ]`로 둔다.
   - `원인 Task`마다 같은 `최근 reject` 줄을 쓴다.
-  - 이미 `[x]`였던 Task(`원인 Task`와 그 Task에 의존하는 뒤쪽 Task 포함)면 `[ ]`로 되돌리고 `승인 근거`를 지우되 그 `미확인`·`남은 지적`은 `최근 reject` 아래로 옮기며, README가 `[x] IMPLEMENT`였으면 되돌리고 히스토리에 적는다.
+  - 이미 `[x]`였던 Task(`원인 Task`와 그 Task에 의존하는 뒤쪽 Task, `의존`을 따라 이어지는 Task 포함)면 `[ ]`로 되돌리고 `승인 근거`를 지우되 그 `미확인`·`남은 지적`은 `최근 reject` 아래로 옮기며, README가 `[x] IMPLEMENT`였으면 되돌리고 히스토리에 적는다.
   - 문제를 사용자에게 전하고, `/implement-loop`가 아니면 다시 구현하지 않고 사용자 판단을 기다린다.
