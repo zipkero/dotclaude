@@ -2,7 +2,7 @@
 # usage: sh diff-suspects.sh [<base>]
 # <base>(없으면 HEAD)부터 작업 트리까지와 추적 안 된 파일의 diff에서,
 # 실패를 가리거나 테스트 입력에서만 다르게 동작하는 변경일 수 있는 줄을 한 줄에 하나씩 낸다.
-# 출력: <종류>\t<파일>:<줄>\t<줄 내용>  (찾은 게 없으면 출력 없음, <base>가 커밋이 아니면 exit 2)
+# 출력: <종류>\t<파일>:<줄>\t<줄 내용>  (찾은 게 없으면 stderr로 알림, <base>가 커밋이 아니거나 diff를 끝까지 읽지 못하면 exit 2)
 #   suppress      운영 파일에 더한 lint·타입·커버리지 억제
 #   test-env      운영 파일에 더한 테스트 환경 판별
 #   swallow       운영 파일에 더한 빈 에러 처리
@@ -22,6 +22,7 @@ cd "$(git rev-parse --show-toplevel)"
   git -c core.quotePath=false ls-files --others --exclude-standard | while IFS= read -r f; do
     git -c core.quotePath=false diff --no-index -U0 --no-color --no-ext-diff /dev/null "$f" || [ $? -eq 1 ]
   done
+  echo diff-suspects-end
 } | awk -v q="'" '
 function is_test(f) {
   return f ~ /(_test\.go|\.(test|spec)\.[cm]?[jt]sx?|_test\.py|_spec\.rb|Tests?\.cs)$/ ||
@@ -38,11 +39,12 @@ function is_config(f) {
   return f ~ /(^|\/)(\.eslintrc[^\/]*|eslint\.config\.[cm]?[jt]s|tsconfig[^\/]*\.json|\.golangci\.ya?ml|pyproject\.toml|setup\.cfg|\.flake8|tox\.ini|pytest\.ini|(jest|vitest|playwright)\.config\.[cm]?[jt]s|\.mocharc[^\/]*|\.editorconfig|\.globalconfig|Directory\.Build\.props|[^\/]*\.ruleset|package\.json|Makefile|[^\/]*\.csproj|[^\/]*\.runsettings|Cargo\.toml)$/ ||
          f ~ /(^|\/)\.github\/workflows\//
 }
-function emit(kind, n) { printf "%s\t%s:%d\t%s\n", kind, file, n, text }
+function emit(kind, n) { found = 1; printf "%s\t%s:%d\t%s\n", kind, file, n, text }
 BEGIN {
   litre = "\"[^\"][^\"][^\"][^\"]*\"|" q "[^" q "][^" q "][^" q "][^" q "]*" q "|[0-9][0-9][0-9][0-9]*"
   np = 0
 }
+/^diff-suspects-end$/ { complete = 1; next }
 /^diff / { inh = 0; next }
 !inh && /^--- / {
   ofile = substr($0, 5); sub(/^a\//, "", ofile)
@@ -98,7 +100,13 @@ END {
   for (i = 1; i <= np; i++)
     if (plit[i] in tlit && !((ploc[i]) in seen)) {
       seen[ploc[i]] = 1
+      found = 1
       printf "literal\t%s\t%s\n", ploc[i], ptext[i]
     }
+  if (!complete) {
+    print "diff-suspects: diff를 끝까지 읽지 못해 결과가 불완전하다" | "cat 1>&2"
+    exit 2
+  }
+  if (!found) print "diff-suspects: 의심 줄 없음" | "cat 1>&2"
 }
 '

@@ -24,10 +24,14 @@ fi
 abs() { if command -v cygpath >/dev/null 2>&1; then cygpath -m -a "$1"; else (cd "$1" && pwd); fi; }
 home=$(abs "$run/home/.claude"); work=$(abs "$run/work")
 
+rc=0
 # CLAUDE_CONFIG_DIR을 지정해 .claude.json도 마운트한 설정 폴더 안에 두어, --resume 턴에서도 남게 한다.
-MSYS_NO_PATHCONV=1 docker run --rm -e CLAUDE_CODE_OAUTH_TOKEN="$token" -e CLAUDE_CONFIG_DIR=/home/node/.claude \
+MSYS_NO_PATHCONV=1 CLAUDE_CODE_OAUTH_TOKEN="$token" docker run --rm -e CLAUDE_CODE_OAUTH_TOKEN \
+  -e CLAUDE_CONFIG_DIR=/home/node/.claude \
   -v "$home:/home/node/.claude" -v "$work:/work" "$IMAGE" \
   claude -p --model "$MODEL" --output-format json --permission-mode bypassPermissions "$@" "$prompt" \
-  < /dev/null > "$run/t$n.json" 2> "$run/t$n.err" || true
+  < /dev/null > "$run/t$n.json" 2> "$run/t$n.err" || rc=$?
 git -C "$run/work" status --porcelain > "$run/status-t$n.txt"
 echo "$run/t$n.json"
+[ "$rc" -eq 0 ] || echo "run.sh: 턴 $n 실패(exit $rc), $run/t$n.err 확인" >&2
+exit "$rc"
