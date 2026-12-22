@@ -1,5 +1,5 @@
 #!/bin/sh
-# 비밀값이 든 설정 파일의 내용을 출력하는 명령을 막는다.
+# 비밀값이 든 설정 파일의 내용을 출력할 수 있는 명령을 막는다.
 # permissions.deny는 경로로 판단해 git show나 변수로 넘긴 파일명을 잡지 못하므로 명령 문자열을 본다.
 set -u
 
@@ -27,11 +27,19 @@ block() {
   exit 2
 }
 
+# 비밀값이 없는 예시 파일(.env.example 등)은 이름을 바꿔 두어 아래 패턴에 걸리지 않게 한다.
+text=$(printf '%s\n' "$text" | sed -e 's/$/ /' \
+  -e 's/\.env\(\.[[:alnum:]_-]\{1,\}\)*\.example\([^[:alnum:]_.-]\)/env-example\2/g' \
+  -e 's/\.env\(\.[[:alnum:]_-]\{1,\}\)*\.sample\([^[:alnum:]_.-]\)/env-example\2/g' \
+  -e 's/\.env\(\.[[:alnum:]_-]\{1,\}\)*\.template\([^[:alnum:]_.-]\)/env-example\2/g' \
+  -e 's/\.env\(\.[[:alnum:]_-]\{1,\}\)*\.dist\([^[:alnum:]_.-]\)/env-example\2/g' \
+  -e 's/ $//')
+
 has() { printf '%s\n' "$text" | grep -Eiq -e "$1"; }
 
-secret='(appsettings[^/[:space:]]*\.json|worker\.config[^/[:space:]]*|serviceexchange[^/[:space:]]*\.json|(^|[^[:alnum:]_-])web(\.[[:alnum:]_*-]+)*\.config|(^|[^])[:alnum:]_.-])\.env(\.\*|(\.[[:alnum:]_*-]+)?\.local)?([^[:alnum:]_.-]|$)|\.pem([^[:alnum:]_]|$))'
+secret='(appsettings[^/[:space:]]*\.json|worker\.config[^/[:space:]]*|serviceexchange[^/[:space:]]*\.json|(^|[^[:alnum:]_-])web(\.[[:alnum:]_*-]+)*\.config|(^|[^])[:alnum:]_.-])\.env([^[:alnum:]_-]|$)|(^|[^[:alnum:]_.-])review-token([^[:alnum:]_-]|$)|\.pem([^[:alnum:]_]|$))'
 broad='(\*[^/[:space:]]*\.(json|config)([^[:alnum:]_]|$)|[(|{,](json|config)[]|)},])'
-reader='(^|[^[:alnum:]_.-])(cat|head|tail|sed|awk|grep|egrep|rg|less|more|jq|cut|sort|uniq|tr|diff|xxd|od|strings|base64|tee|python[0-9.]*|node|perl|type|gc|get-content|select-string|sls|readall[a-z]*|convertfrom-json|import-csv)([^[:alnum:]_-]|$)|git([[:space:]]+-[^[:space:]]+([[:space:]]+[^-[:space:]][^[:space:]]*)?)*[[:space:]]+(show|diff|grep|blame|log|cat-file)'
+reader='(^|[^[:alnum:]_.-])(cat|tac|nl|bat|head|tail|sed|awk|grep|egrep|rg|less|more|jq|cut|sort|uniq|tr|diff|xxd|od|strings|base64|tee|python[0-9.]*|node|perl|type|gc|get-content|select-string|sls|readall[a-z]*|convertfrom-json|import-csv)([^[:alnum:]_-]|$)|git([[:space:]]+-[^[:space:]]+([[:space:]]+[^-[:space:]][^[:space:]]*)?)*[[:space:]]+(show|diff|grep|blame|log|cat-file)'
 
 if [ "$tool" != Bash ] && [ "$tool" != PowerShell ]; then
   has "$secret" && block "비밀값이 든 설정 파일을 읽으려 했다."
@@ -44,8 +52,53 @@ if [ "$(printf '%s\n' "$text" | wc -l | tr -d ' ')" = 1 ] &&
   exit 0
 fi
 
+# 파일을 읽는 명령은 다 나열할 수 없으므로, 비밀 파일 이름이 든 명령은 아래의 내용을 출력하지 않는 명령일 때만 통과시킨다.
+# 따옴표 밖의 줄바꿈·;·&&·||로 명령을 나누고, 다른 명령에 넘기거나 치환하는 문자가 있으면 통과시키지 않는다.
+names_only() {
+  printf '%s\n' "$text" | LC_ALL=C SECRET=$secret awk -v sq="'" '
+    function check(  low) {
+      low = tolower(seg)
+      if (low ~ ENVIRON["SECRET"]) {
+        sub(/^[ \t]+/, "", low)
+        while (sub(/^(if|elif|then|else|do|!)[ \t]+/, "", low)) ;
+        if (unsafe || low !~ safe) bad = 1
+        if (low ~ /^git / && low ~ /[ \t](-[a-z]*[pvei][a-z]*|--patch|--verbose|--edit|--interactive)([ \t]|$)/) bad = 1
+        if (low ~ /^find / && low ~ /[ \t]-(exec|ok)/) bad = 1
+      }
+      seg = ""; unsafe = 0
+    }
+    BEGIN {
+      safe = "^(ls|dir|stat|test|\\[|touch|rm|mkdir|chmod|cd|echo|printf|find|test-path|get-childitem|gci|remove-item|new-item|" \
+             "git([ \t]+-[^ \t]+([ \t]+[^- \t][^ \t]*)?)*[ \t]+(add|status|check-ignore|ls-files|rm|commit|restore|checkout))([ \t]|$)"
+    }
+    { all = all $0 "\n" }
+    END {
+      n = length(all)
+      for (i = 1; i <= n; i++) {
+        c = substr(all, i, 1); two = substr(all, i, 2)
+        if (quote == "") {
+          if (c == "\n" || c == ";") { check(); continue }
+          if (two == "&&" || two == "||") { check(); i++; continue }
+          if (c ~ /[|&<(`]/) unsafe = 1
+          if (c == "\\") { seg = seg two; i++; continue }
+          if (c == sq || c == "\"") quote = c
+        } else {
+          if (quote == "\"" && (c == "`" || two == "$(")) unsafe = 1
+          if (quote == "\"" && c == "\\") { seg = seg two; i++; continue }
+          if (c == quote) quote = ""
+        }
+        seg = seg c
+      }
+      check()
+      exit bad
+    }'
+}
+
+if has "$secret"; then
+  has "$reader" && block "비밀값이 든 설정 파일의 내용을 출력할 수 있는 명령이다."
+  names_only || block "비밀값이 든 설정 파일을 ls·git add처럼 내용을 출력하지 않는 명령이 아닌 것으로 다루려 했다."
+fi
 if has "$reader"; then
-  has "$secret" && block "비밀값이 든 설정 파일의 내용을 출력할 수 있는 명령이다."
   has "$broad" && block "*.json·*.config를 묶어서 출력하면 비밀값이 든 설정 파일이 섞일 수 있다. 파일을 하나씩 지정한다."
 fi
 exit 0

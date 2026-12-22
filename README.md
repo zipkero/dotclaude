@@ -40,9 +40,10 @@ Claude Code 개인 설정 저장소.
 | `skills/implement` · `verification` | 구현 / 판정과 판정 뒤 기록 |
 | `skills/commit-push` | 스테이징·커밋·푸시 |
 | `rules/` | `paths`에 맞는 파일을 다룰 때 읽는 언어별·문서별 기준 |
-| `hooks/block-secret-config.sh` | 비밀값이 든 설정 파일의 내용을 출력하는 도구 호출을 막는 `PreToolUse` hook(등록은 §기계별 설정) |
+| `hooks/block-secret-config.sh` | 비밀값이 든 설정 파일의 내용을 출력할 수 있는 도구 호출을 막는 `PreToolUse` hook(등록은 §기계별 설정) |
 | `hooks/config-keys.sh` | 위 hook이 막는 파일에서 값을 가리고 키 구조만 출력하는 스크립트 |
 | `tools/diff-suspects.sh` | verify가 diff에서 실패를 가리거나 테스트 입력에서만 다르게 동작하는 변경일 수 있는 줄(종류는 스크립트 머리 주석)을 찾는 스크립트 |
+| `hooks/block-secret-config.test.sh` · `tools/diff-suspects.test.sh` | 위 hook과 스크립트의 회귀 테스트(`sh <파일>`로 돌리고, 실패하면 exit 1) |
 | `tools/measure/` | `config-review` 적용 전후 판을 Docker 컨테이너에서 돌리는 측정 도구(토큰은 §기계별 설정)와, 판 폴더·실사용 세션 기록의 verifier·doc-reviewer 판정 집계(`review_stats.py`) |
 
 ## 운영 메모
@@ -60,7 +61,7 @@ Claude Code 개인 설정 저장소.
 | 순서 | 영역 | 인자 |
 |---|---|---|
 | 1 | 문서 단계(`/project-init` → `/spec-init` → `/design-init` → `/implement-init`) | `commands/project-init.md commands/spec-init.md commands/design-init.md commands/implement-init.md rules/project-docs.md rules/feature-docs.md rules/requirement-language.md agents/analyzer.md agents/doc-reviewer.md` |
-| 2 | 실행 단계(implement → verification → 커밋, `/implement-loop`) | `skills/implement skills/verification skills/commit-push agents/implementer.md agents/verifier.md commands/implement-loop.md rules/code-common.md rules/go.md rules/csharp.md rules/rust.md tools/diff-suspects.sh` |
+| 2 | 실행 단계(implement → verification → 커밋, `/implement-loop`) | `skills/implement skills/verification skills/commit-push agents/implementer.md agents/verifier.md commands/implement-loop.md rules/code-common.md rules/go.md rules/csharp.md rules/rust.md tools/diff-suspects.sh tools/diff-suspects.test.sh` |
 | 3 | 세션 이어가기·분석 | `commands/context-save.md commands/context-restore.md commands/cross-analyze.md commands/explain.md skills/analyze skills/grill-me` |
 | 4 | 설정 관리 | `rules/claude-config-authoring.md commands/config-review.md agents/config-reviewer.md hooks tools/measure README.md` |
 
@@ -82,5 +83,5 @@ Claude Code 개인 설정 저장소.
     ]
   }
   ```
-- `settings.json`의 `permissions.deny`에 `Read(//**/.env)`, `Read(//**/.env.local)`, `Read(//**/.env.*.local)`, `Read(//**/*.pem)`, `Read(//**/appsettings*.json)`, `Read(//**/worker.config*.json)`, `Read(//**/ServiceExchange*.json)`, `Read(//**/[Ww]eb*.config)`를 둔다(hook은 파일 이름 없이 폴더를 훑는 Grep을 보지 않는다).
+- `settings.json`의 `permissions.deny`에 `Read(//**/.env)`, `Read(//**/.env.local)`, `Read(//**/.env.*.local)`, `Read(//**/.env.production)`, `Read(//**/.env.staging)`, `Read(//**/review-token)`, `Read(//**/*.pem)`, `Read(//**/appsettings*.json)`, `Read(//**/worker.config*.json)`, `Read(//**/ServiceExchange*.json)`, `Read(//**/[Ww]eb*.config)`를 둔다(hook은 파일 이름 없이 폴더를 훑는 Grep을 보지 않는다).
 - `config-review` 측정을 돌릴 기계는 `claude setup-token`으로 받은 토큰을 `~/.config/claude/review-token`에 저장한다.

@@ -23,7 +23,7 @@ Per-Request에서는 아래의 design.md를 요청 내용이나 `docs/design.md`
 ## implementer 위임 기준
 main은 Phased를 implementer agent에 맡기고, Per-Request는 직접 구현한다.
 이 대화에서 Task를 처음 위임하기 전에 `features/<feature-dir>/` 밖에 커밋 안 된 변경이 있으면 그대로 두고, 그 파일 목록을 사용자에게 알린다.
-위임 프롬프트에는 `<feature-dir>`, 대상 `task-<nnn>`, 재작업이면 직전 verify의 문제 항목, 사용자가 이번 대화에서 외부 호출 범위나 구현·검증 방법을 바꾼 말의 원문만 적는다.
+위임 프롬프트에는 `<feature-dir>`, 대상 `task-<nnn>`, 재작업이면 직전 verify의 문제 항목과 `/implement-loop` §재시도의 원인 분석 결론, 사용자가 이번 대화에서 외부 호출 범위나 구현·검증 방법을 바꾼 말의 원문만 적는다.
 
 ## 코드와 테스트
 - 테스트는 Phased에서는 `확인`이 테스트인 Task의 `결과`를 확인하는 만큼, Per-Request에서는 요청한 것과 핵심 동작을 확인하는 만큼 쓴다.

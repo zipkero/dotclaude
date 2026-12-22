@@ -5,7 +5,7 @@
 # 출력: <종류>\t<파일>:<줄>\t<줄 내용>  (찾은 게 없으면 stderr로 알림, <base>가 커밋이 아니거나 diff를 끝까지 읽지 못하면 exit 2)
 #   suppress      운영 파일에 더한 lint·타입·커버리지 억제
 #   test-env      운영 파일에 더한 테스트 환경 판별
-#   swallow       운영 파일에 더한 빈 에러 처리
+#   swallow       운영 파일에 더한 빈 에러 처리(주석만 있는 것 포함, 여러 줄이면 시작 줄)
 #   skip          테스트 파일에 더한 skip·only·build 태그
 #   timing        테스트 파일에 더한 대기, 아무 파일에 더한 숫자가 있는 retry·timeout
 #   assert-del    테스트 파일에서 지운 assertion 줄(줄 번호는 바꾸기 전 파일 기준)
@@ -39,10 +39,35 @@ function is_config(f) {
   return f ~ /(^|\/)(\.eslintrc[^\/]*|eslint\.config\.[cm]?[jt]s|tsconfig[^\/]*\.json|\.golangci\.ya?ml|pyproject\.toml|setup\.cfg|\.flake8|tox\.ini|pytest\.ini|(jest|vitest|playwright)\.config\.[cm]?[jt]s|\.mocharc[^\/]*|\.editorconfig|\.globalconfig|Directory\.Build\.props|[^\/]*\.ruleset|package\.json|Makefile|[^\/]*\.csproj|[^\/]*\.runsettings|Cargo\.toml)$/ ||
          f ~ /(^|\/)\.github\/workflows\//
 }
+function strip(s) {
+  gsub(/\/\*.*\*\//, "", s)
+  sub(/(^|[ \t])(\/\/|#).*$/, "", s)
+  gsub(/^[ \t]+|[ \t]+$/, "", s)
+  return s
+}
+# formatter는 빈 처리 블록을 여러 줄로 나누므로, 이어서 더한 줄을 붙여 가며 블록이 비어 닫히는지 본다.
+function swallow(  s, joined) {
+  s = strip(text)
+  if (pend != "" && ln == pendnext) {
+    if (s == "") { pendnext = ln + 1; return }
+    joined = pend " " s
+    if (joined ~ empty) {
+      found = 1
+      printf "swallow\t%s:%d\t%s\n", file, pendln, pendtext
+    } else if (joined ~ opener) { pend = joined; pendnext = ln + 1; return }
+  }
+  pend = ""
+  if (text ~ /catch *(\([^)]*\))? *\{ *\}|except[^:]*: *pass|_ *= *err *$/ || s ~ empty || s ~ /_ *= *err$/) emit("swallow", ln)
+  else if (s ~ opener) { pend = s; pendln = ln; pendtext = text; pendnext = ln + 1 }
+}
 function emit(kind, n) { found = 1; printf "%s\t%s:%d\t%s\n", kind, file, n, text }
 BEGIN {
   litre = "\"[^\"][^\"][^\"][^\"]*\"|" q "[^" q "][^" q "][^" q "][^" q "]*" q "|[0-9][0-9][0-9][0-9]*"
   np = 0
+  head = "catch *(\\(.*\\))?( *when *\\(.*\\))?"
+  goerr = "if .*[Ee]rr[A-Za-z0-9_]* *!= *nil"
+  opener = "(^|[^A-Za-z0-9_.])" head " *\\{?$|" goerr " *\\{$|^except([ (].*)?:$"
+  empty = "(^|[^A-Za-z0-9_.])" head " *\\{ *\\}|" goerr " *\\{ *\\}|^except([ (].*)?: *(pass|\\.\\.\\.)$"
 }
 /^diff-suspects-end$/ { complete = 1; next }
 /^diff / { inh = 0; next }
@@ -56,6 +81,7 @@ BEGIN {
   test = is_test(file)
   config = is_config(file)
   fixture = is_fixture(file)
+  pend = ""
   next
 }
 /^@@ / {
@@ -84,7 +110,7 @@ BEGIN {
   } else {
     if (text ~ /eslint-disable|@ts-ignore|@ts-expect-error|nolint|# *noqa|# *type: *ignore|#!?\[allow\(|@SuppressWarnings|SuppressMessage|pragma warning disable|<NoWarn>|istanbul ignore|c8 ignore/) emit("suppress", ln)
     if (text ~ /NODE_ENV|testing\.Testing\(\)|IS_TEST|isTest|JEST_WORKER_ID|PYTEST_CURRENT_TEST/) emit("test-env", ln)
-    if (text ~ /catch *(\([^)]*\))? *\{ *\}|except[^:]*: *pass|_ *= *err *$/) emit("swallow", ln)
+    swallow()
   }
   if (text ~ /([Rr]etr(y|ies)|[Tt]imeout).*[0-9]/ && !(test && text ~ /[Ss]leep\(|waitForTimeout|setTimeout\(|Task\.Delay|time\.After/)) emit("timing", ln)
   s = text
