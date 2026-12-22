@@ -47,7 +47,7 @@ Claude Code 개인 설정 저장소.
 
 ## 운영 메모
 - `project-init`·`implement-loop`·`config-review`·`cross-analyze`·`explain`·`grill-me`는 `disable-model-invocation: true`라 사용자가 직접 부를 때만 돈다.
-- `context-restore`·`cross-analyze`·`config-review`는 `disallowed-tools`로 쓰기 도구를 막지만 Bash와 subagent에는 걸리지 않으므로 본문에도 적는다.
+- `context-restore`·`cross-analyze`·`config-review`·`explain`은 `disallowed-tools`로 쓰기 도구를 막지만 Bash와 subagent에는 걸리지 않으므로 본문에도 적는다.
 - `rules/`는 작업 디렉토리 안 파일에만 걸리고, `paths` 외 필드는 무시되어 `paths` 대신 `globs`를 쓰면 항상 로드된다(공식 문서 memory §Rule frontmatter reference).
 - `.gitignore`는 허용 목록 방식이며 `features/`, 세션 데이터, credential, 기계마다 다른 `settings.json`은 추적하지 않는다.
 - 외부 시스템 호출 범위는 각 프로젝트 `CLAUDE.md`의 `## 검증 환경`에 적는다.
