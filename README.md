@@ -56,17 +56,17 @@ Claude Code 개인 설정 저장소.
 
 ## 설정 점검
 `/config-review`는 아래 영역을 순서대로 하나씩 인자로 넘겨 돌린다.
-영역은 §흐름의 단계 순서로 묶었고, 영역 경계를 넘는 참조는 `config-review`가 대상을 가리키는 파일까지 함께 읽어 다룬다.
+영역은 §흐름의 단계 순서로 묶었고, 영역 경계를 넘는 참조는 `config-review`가 대상과 참조를 주고받는 파일까지 함께 읽어 다룬다.
 
 | 순서 | 영역 | 인자 |
 |---|---|---|
 | 1 | 문서 단계(`/project-init` → `/spec-init` → `/design-init` → `/implement-init`) | `commands/project-init.md commands/spec-init.md commands/design-init.md commands/implement-init.md rules/project-docs.md rules/feature-docs.md rules/requirement-language.md agents/analyzer.md agents/doc-reviewer.md` |
 | 2 | 실행 단계(implement → verification → 커밋, `/implement-loop`) | `skills/implement skills/verification skills/commit-push agents/implementer.md agents/verifier.md commands/implement-loop.md rules/code-common.md rules/go.md rules/csharp.md rules/rust.md tools/diff-suspects.sh tools/diff-suspects.test.sh` |
 | 3 | 세션 이어가기·분석 | `commands/context-save.md commands/context-restore.md commands/cross-analyze.md commands/explain.md skills/analyze skills/grill-me` |
-| 4 | 설정 관리 | `rules/claude-config-authoring.md commands/config-review.md agents/config-reviewer.md hooks tools/measure README.md` |
+| 4 | 설정 관리 | `CLAUDE.md rules/claude-config-authoring.md commands/config-review.md agents/config-reviewer.md hooks tools/measure README.md` |
 
 - 앞 영역에서 고친 내용이 뒤 영역의 비교 기준이 되고, `README.md`는 앞 영역의 변경을 반영하도록 마지막에 본다.
-- `CLAUDE.md`는 어느 영역에서나 비교 대상으로 함께 읽힌다.
+- `CLAUDE.md`는 다른 영역에서도 비교 대상으로 함께 읽힌다.
 - 파일을 더하거나 옮기면 이 표도 고친다.
 
 ## 기계별 설정

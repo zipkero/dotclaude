@@ -1,13 +1,13 @@
 ---
 description: >-
   Read-only audit of the global configuration that looks for what to cut — duplicated, unnecessary, ambiguous, or conflicting rules,
-  broken references, README drift, outdated Claude Code names, and rules that add avoidable work or reject non-defects — returning edit proposals for approval
+  misplaced or overlapping file roles, broken references or handoffs, README drift, outdated Claude Code names, and rules that add avoidable work or reject non-defects — returning edit proposals for approval
 argument-hint: "[대상 파일·skill 또는 중점]"
 disable-model-invocation: true
 disallowed-tools: Write, Edit, NotebookEdit
 ---
 
-main이 전역 설정(`~/.claude`)의 `git ls-files` 추적 파일(인자가 대상을 지정하면 그 대상, 그 대상을 참조하는 파일, 같은 뜻의 문장이 있는 파일)을 읽고, 그 파일을 읽는 모델이 더 적고 명확한 지침으로 같은 결과를 내도록 고치는 제안을 낸다.
+main이 전역 설정(`~/.claude`)의 `git ls-files` 추적 파일(인자가 대상을 지정하면 그 대상, 그 대상과 참조를 주고받는 파일, 같은 뜻의 문장이 있는 파일)을 읽고, 그 파일을 읽는 모델이 더 적고 명확한 지침으로 같은 결과를 내도록 고치는 제안을 낸다.
 점검하는 턴에는 Bash로도 파일을 고치지 않는다.
 
 ## 찾을 것
@@ -16,7 +16,8 @@ main이 전역 설정(`~/.claude`)의 `git ls-files` 추적 파일(인자가 대
 - 원칙 하나로 묶을 수 있는 나열·예외·조건
 - 두 가지로 읽히거나, 한 번에 읽히지 않거나, 서로 부딪히는 문장
 - 한 항목에 이어 써서 일부가 지켜지지 않은 것이 세션 기록으로 확인된 지시, 떼어 놓아 뜻이 바뀐 지시
-- 없는 `§`를 가리키거나, 쓰는 쪽과 읽는 쪽의 항목·값이 다른 곳
+- 없는 `§`를 가리키거나, 쓰는 쪽과 읽는 쪽(사용자 포함) 중 하나가 없거나 둘의 항목·값이 다른 곳
+- 맡은 일이 `rules/claude-config-authoring.md`의 배치 기준과 다르거나 다른 파일과 겹치는 파일
 - 실제 동작·파일 구성과 다른 `README.md`
 - 공식 문서(`code.claude.com/docs/en/`)나 CHANGELOG에서 없어지거나 이름이 바뀐 모델 값·도구·설정 키·frontmatter 필드
 - frontmatter·hook으로 막을 수 있어 글로 둘 필요가 없는 규칙
