@@ -7,7 +7,7 @@ disable-model-invocation: true
 Feature directory: $ARGUMENTS
 
 ## 역할
-- main이 `implement` → `verification` → `~/.claude/skills/verification/SKILL.md` §verify 후처리를 반복하고, 문서는 그 후처리와 `~/.claude/skills/implement/SKILL.md` §완료가 고치는 것 말고는 만들거나 고치지 않는다.
+- main이 `implement` → `verification` → `~/.claude/skills/verification/main.md` §verify 후처리를 반복하고, 문서는 그 후처리와 `~/.claude/skills/implement/SKILL.md` §완료가 고치는 것 말고는 만들거나 고치지 않는다.
 
 ## 루프
 1. 위에서부터 이번 루프에서 미루지 않은 첫 `[ ]` Task를 잡고, 없으면 끝낸다.

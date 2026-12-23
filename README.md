@@ -14,7 +14,7 @@ Claude Code 개인 설정 저장소.
 ## 흐름
 - **Phased**: `/spec-init → /design-init → /implement-init → implement → verification`
   문서 단계는 slash command, `implement`·`verification`은 자연어로 부르고, 남은 Task는 `/implement-loop`로 이어서 돌릴 수 있다.
-  각 문서 단계는 끝나기 전에 doc-reviewer와 main이 검토하고, 작성 단계 결함이면 그 문서를 쓰거나 고친 쪽이 최대 2회 고친다(`rules/feature-docs.md` §작성 후 검토).
+  각 문서 단계는 끝나기 전에 doc-reviewer와 main이 검토하고, 작성 단계 결함이면 그 문서를 쓴 쪽이 한 번 고친다(`rules/feature-docs.md` §작성 후 검토).
   새 프로젝트는 먼저 `/project-init`으로 루트 문서와 마일스톤을 만든다.
 - **Per-Request**: `prompt → implement`, `verification`은 사용자가 요청할 때 부르고 feature 문서는 만들지 않는다.
 - Phased를 권하는 기준은 `CLAUDE.md` §phase 제어, 지금 어느 쪽인지는 `implement` skill §컨텍스트 로딩이 정하고, `analyze`·`/explain`·`/grill-me`는 어디서든 부른다.
@@ -26,7 +26,7 @@ Claude Code 개인 설정 저장소.
 | `agents/analyzer.md` | 독립 분석, `design.md`·`implement.md` 작성 |
 | `agents/implementer.md` | Phased 구현(체크박스는 main이 바꾼다) |
 | `agents/verifier.md` | verify 판정만 |
-| `agents/doc-reviewer.md` | feature 문서 작성·근거 수정 직후 대화 맥락 없이 검토 |
+| `agents/doc-reviewer.md` | feature 문서 작성 직후 대화 맥락 없이 검토 |
 | `agents/config-reviewer.md` | `config-review` 제안을 대화 맥락 없이 판정 |
 | `commands/project-init.md` | 루트 `README.md`·`ROADMAP.md`·`docs/product.md`·`docs/design.md` 생성 |
 | `commands/spec-init.md` · `design-init.md` · `implement-init.md` | feature 문서 생성 |
@@ -37,7 +37,7 @@ Claude Code 개인 설정 저장소.
 | `commands/explain.md` | 개념·쓰임·설계 판단 설명 |
 | `skills/analyze` | 원인 분석·선택지 비교 |
 | `skills/grill-me` | 작업의 빈 곳·문제점을 질문으로 짚어 사용자와 결정을 맞추기 |
-| `skills/implement` · `verification` | 구현 / 판정과 판정 뒤 기록 |
+| `skills/implement` · `verification` | 구현 / 판정(`main.md`는 위임과 판정 뒤 기록, `evidence.md`는 외부 호출 응답 저장) |
 | `skills/commit-push` | 스테이징·커밋·푸시 |
 | `rules/` | `paths`에 맞는 파일을 다룰 때 읽는 언어별·문서별 기준 |
 | `hooks/block-secret-config.sh` | 비밀값이 든 설정 파일의 내용을 출력할 수 있는 도구 호출을 막는 `PreToolUse` hook(등록은 §기계별 설정) |

@@ -38,7 +38,7 @@ text=$(printf '%s\n' "$text" | sed -e 's/$/ /' \
 has() { printf '%s\n' "$text" | grep -Eiq -e "$1"; }
 
 secret='(appsettings[^/[:space:]]*\.json|worker\.config[^/[:space:]]*|serviceexchange[^/[:space:]]*\.json|(^|[^[:alnum:]_-])web(\.[[:alnum:]_*-]+)*\.config|(^|[^])[:alnum:]_.-])\.env([^[:alnum:]_-]|$)|(^|[^[:alnum:]_.-])review-token([^[:alnum:]_-]|$)|\.pem([^[:alnum:]_]|$))'
-broad='(\*[^/[:space:]]*\.(json|config)([^[:alnum:]_]|$)|[(|{,](json|config)[]|)},])'
+broad='(\*[^/[:space:]]*\.(json|config)([^[:alnum:]_]|$)|\.[]@?*+!]?[({]([^[:space:]]*[({|,])?(json|config)[]|)},]|[(|](json|config)\||\|(json|config)\))'
 reader='(^|[^[:alnum:]_.-])(cat|tac|nl|bat|head|tail|sed|awk|grep|egrep|rg|less|more|jq|cut|sort|uniq|tr|diff|xxd|od|strings|base64|tee|python[0-9.]*|node|perl|type|gc|get-content|select-string|sls|readall[a-z]*|convertfrom-json|import-csv)([^[:alnum:]_-]|$)|git([[:space:]]+-[^[:space:]]+([[:space:]]+[^-[:space:]][^[:space:]]*)?)*[[:space:]]+(show|diff|grep|blame|log|cat-file)'
 
 if [ "$tool" != Bash ] && [ "$tool" != PowerShell ]; then

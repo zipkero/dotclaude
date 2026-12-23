@@ -4,7 +4,7 @@ paths:
   - "**/rules/*.md"
   - "**/agents/*.md"
   - "**/commands/*.md"
-  - "**/skills/**/SKILL.md"
+  - "**/skills/**/*.md"
   - "**/hooks/*.sh"
 ---
 
