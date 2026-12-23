@@ -27,6 +27,35 @@ block() {
   exit 2
 }
 
+# 따옴표로 감싼 heredoc으로 넘긴 커밋 메시지는 셸이 실행하거나 치환하지 않으므로 검사에서 뺀다.
+# 바깥 따옴표나 주석 안이면 heredoc이 아니어서 본문이 실행될 수 있으므로, 앞뒤 모양을 확실히 알 수 없으면 전체를 그대로 검사한다.
+if [ "$tool" = Bash ]; then
+  text=$(printf '%s\n' "$text" | LC_ALL=C awk -v sq="'" '
+    function plain(s) {
+      if (index(s, sq) && index(s, "\"")) return 0
+      gsub(/"[^"$`\\]*"/, "Q", s)
+      gsub(sq "[^" sq "]*" sq, "Q", s)
+      return s !~ /["`\\(<#]/ && !index(s, sq)
+    }
+    { line[NR] = $0 }
+    END {
+      mark = "<<" sq "[A-Za-z_][A-Za-z0-9_]*" sq
+      for (i = 1; i <= NR && !index(line[i], "<<"); i++) ;
+      ok = i <= NR && match(line[i], mark)
+      if (ok) {
+        tag = substr(line[i], RSTART + 3, RLENGTH - 4)
+        before = substr(line[i], 1, RSTART - 1)
+        after = substr(line[i], RSTART + RLENGTH)
+        for (j = 1; j < i; j++) if (!plain(line[j])) ok = 0
+        if (!plain(before) || !plain(after) || after !~ /^[ \t]*($|&&|;)/) ok = 0
+        if (before !~ /(^|&&|;)[ \t]*git([ \t]+-C[ \t]+("[^"]*"|[^ \t"]+))?[ \t]+commit([ \t]+-[^ \t]+)*[ \t]+-F[ \t]+-[ \t]*$/) ok = 0
+        for (end = i + 1; end <= NR && line[end] != tag; end++) ;
+        if (end > NR) ok = 0
+      }
+      for (j = 1; j <= NR; j++) if (!ok || j <= i || j >= end) print line[j]
+    }') || unreadable "awk가 명령을 나누지 못했다."
+fi
+
 # 비밀값이 없는 예시 파일(.env.example 등)은 이름을 바꿔 두어 아래 패턴에 걸리지 않게 한다.
 text=$(printf '%s\n' "$text" | sed -e 's/$/ /' \
   -e 's/\.env\(\.[[:alnum:]_-]\{1,\}\)*\.example\([^[:alnum:]_.-]\)/env-example\2/g' \

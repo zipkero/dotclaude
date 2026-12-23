@@ -89,6 +89,67 @@ t 0 Bash 'jq "{config,name}" package.json'
 t 0 Bash 'cat *.jsonl'
 t 0 Bash 'ls *.json'
 
+# heredoc으로 넘긴 커밋 메시지
+q="'"
+body='Python import와 "(json|config)$" 예시, cat .env
+$(cat .env)'
+t 0 Bash "git commit -F - <<${q}E${q}
+$body
+E"
+t 0 Bash "cd ~/x && git add a.md && git commit -q -F - <<${q}E${q}
+$body
+E
+git log -1 --stat && git push"
+t 0 Bash "git -C \"C:/a b\" commit -F - <<${q}EOF${q} && git push
+$body
+EOF"
+t 2 Bash "git commit -F - <<E
+$body
+E"
+t 2 Bash "git commit -F - <<\"E\"
+$body
+E"
+t 2 Bash "git commit -m \"\$(cat .env)\""
+t 2 Bash "sh <<${q}E${q}
+$body
+E"
+t 2 Bash "python - <<${q}E${q}
+$body
+E"
+t 2 Bash "git commit -F - <<${q}E${q}
+제목
+E
+cat .env"
+t 2 Bash "cat .env && git commit -F - <<${q}E${q}
+제목
+E"
+t 2 Bash "git commit -F - <<${q}E${q} && cat .env
+제목
+E"
+t 2 Bash "git commit -F - <<${q}E${q} && sh <<${q}F${q}
+제목
+E
+cat .env
+F"
+t 2 Bash "git commit -F - <<${q}E${q}
+제목
+cat .env"
+t 2 Bash "git commit -F - <<${q}E${q}
+제목
+ E
+cat .env"
+t 2 Bash "echo \"
+git commit -F - <<${q}E${q}
+\$(cat .env)
+E
+\""
+t 2 Bash "# git commit -F - <<${q}E${q}
+cat .env
+E"
+t 2 Bash "echo git commit -F - <<${q}E${q}
+$body
+E"
+
 # 읽을 수 없는 입력
 total=$((total + 1))
 printf 'x' | sh "$hook" >/dev/null 2>&1
