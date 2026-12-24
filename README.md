@@ -6,18 +6,18 @@ Claude Code 개인 설정 저장소.
 ## 의도
 - 작업을 검증할 수 있는 단위로 쪼개고, 단위마다 근거를 보고 완료를 판정해 문서에 남긴다.
   세션이 바뀌어도 이어서 할 수 있고, 나중에 다른 사람이 확인할 수 있게 하려는 것이다.
-- `features/<feature-dir>/`의 `spec.md`(완료 조건) → `design.md`(설계) → `implement.md`(Task와 검증 조건)가 단계 사이를 잇고, 다음 단계는 대화가 아니라 이 문서들을 읽는다.
+- `features/<feature-dir>/`의 `spec.md`(완료 조건) → `design.md`(설계, 필요할 때만) → `implement.md`(Task와 검증 조건)가 단계 사이를 잇고, 다음 단계는 대화가 아니라 이 문서들을 읽는다.
 - 프로젝트 `docs/`는 지금 유효한 결정만 고쳐 쓰고, 결정의 이력은 git과 결정이 가리키는 `features/` 문서에 맡긴다(`rules/project-docs.md`).
-- feature README의 SPEC·DESIGN `[x]`는 문서 작성과 작성 후 검토 통과, Task의 `[x]`는 verify 승인, IMPLEMENT `[x]`는 모든 Task 승인과 `미확인` 해소를 뜻하고, reject는 `/implement-loop`가 아니면 사용자가 판단한다.
+- feature README의 SPEC·DESIGN `[x]`는 문서 작성, Task의 `[x]`는 verify 승인, IMPLEMENT `[x]`는 모든 Task 승인과 `미확인` 해소를 뜻하고, reject는 `/implement-loop`가 아니면 사용자가 판단한다.
 - skill은 방법, agent는 대화 맥락 없이 문서와 코드만으로 일하고 판단하게 하려고 따로 떼어 맡기는 실행자, command는 산출물 형식과 사용자가 직접 부르는 절차다(`rules/claude-config-authoring.md`).
 
 ## 흐름
-- **Phased**: `/spec-init → /design-init → /implement-init → implement → verification`
+- **Phased**: `/spec-init → (/design-init) → /implement-init → implement → verification`
   문서 단계는 slash command, `implement`·`verification`은 자연어로 부르고, 남은 Task는 `/implement-loop`로 이어서 돌릴 수 있다.
-  각 문서 단계는 끝나기 전에 doc-reviewer와 main이 검토하고, 작성 단계 결함이면 그 문서를 쓴 쪽이 한 번 고친다(`rules/feature-docs.md` §작성 후 검토).
+  각 문서는 main이 대화에서 확정한 내용과 어긋나는지 보고, doc-reviewer 검토는 사용자가 요청할 때만 한다.
   새 프로젝트는 먼저 `/project-init`으로 루트 문서와 마일스톤을 만든다.
 - **Per-Request**: `prompt → implement`, `verification`은 사용자가 요청할 때 부르고 feature 문서는 만들지 않는다.
-- Phased를 권하는 기준은 `CLAUDE.md` §phase 제어, 지금 어느 쪽인지는 `implement` skill §컨텍스트 로딩이 정하고, `analyze`·`/explain`·`/grill-me`는 어디서든 부른다.
+- Phased는 사용자가 command를 부를 때 시작하고, 지금 어느 쪽인지는 `implement` skill §컨텍스트 로딩이 정하며, `analyze`·`/explain`·`/grill-me`는 어디서든 부른다.
 
 ## 구조
 | 경로 | 내용 |
@@ -26,7 +26,7 @@ Claude Code 개인 설정 저장소.
 | `agents/analyzer.md` | 독립 분석, `design.md`·`implement.md` 작성 |
 | `agents/implementer.md` | Phased 구현(체크박스는 main이 바꾼다) |
 | `agents/verifier.md` | verify 판정만 |
-| `agents/doc-reviewer.md` | feature 문서 작성 직후 대화 맥락 없이 검토 |
+| `agents/doc-reviewer.md` | 사용자가 요청하면 feature 문서를 대화 맥락 없이 검토 |
 | `agents/config-reviewer.md` | `config-review` 제안을 대화 맥락 없이 판정 |
 | `commands/project-init.md` | 루트 `README.md`·`ROADMAP.md`·`docs/product.md`·`docs/design.md` 생성 |
 | `commands/spec-init.md` · `design-init.md` · `implement-init.md` | feature 문서 생성 |
@@ -60,7 +60,7 @@ Claude Code 개인 설정 저장소.
 
 | 순서 | 영역 | 인자 |
 |---|---|---|
-| 1 | 문서 단계(`/project-init` → `/spec-init` → `/design-init` → `/implement-init`) | `commands/project-init.md commands/spec-init.md commands/design-init.md commands/implement-init.md rules/project-docs.md rules/feature-docs.md rules/requirement-language.md agents/analyzer.md agents/doc-reviewer.md` |
+| 1 | 문서 단계(`/project-init` → `/spec-init` → `/design-init` → `/implement-init`) | `commands/project-init.md commands/spec-init.md commands/design-init.md commands/implement-init.md rules/project-docs.md rules/feature-docs.md agents/analyzer.md agents/doc-reviewer.md` |
 | 2 | 실행 단계(implement → verification → 커밋, `/implement-loop`) | `skills/implement skills/verification skills/commit-push agents/implementer.md agents/verifier.md commands/implement-loop.md rules/code-common.md rules/go.md rules/csharp.md rules/rust.md tools/diff-suspects.sh tools/diff-suspects.test.sh` |
 | 3 | 세션 이어가기·분석 | `commands/context-save.md commands/context-restore.md commands/cross-analyze.md commands/explain.md skills/analyze skills/grill-me` |
 | 4 | 설정 관리 | `CLAUDE.md rules/claude-config-authoring.md commands/config-review.md agents/config-reviewer.md hooks tools/measure README.md` |

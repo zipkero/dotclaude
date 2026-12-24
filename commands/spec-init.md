@@ -20,15 +20,12 @@ Feature name: $ARGUMENTS
 - 프로젝트 루트 문서와 사용자가 알려 준 문서의 이 feature에 걸리는 동작·제약과, 같은 feature design.md의 사용자 결정을 spec.md만 읽어도 알 수 있게 옮겨 적는다.
 - §5 완료 조건에는 §2의 목표와 품질·규모 수준마다 이뤘는지 판정하는 데 필요한 조건만 두고, 이번 변경으로 바뀌지 않는 기존 동작·제약은 §3에 둔다.
 - 요구사항에는 문서에 확정으로 적혔거나 사용자가 확정한 것만 넣고, 사용자가 확정한 구현 방향은 §3 제약에 둔다.
-- 요구 문장은 `~/.claude/rules/requirement-language.md` §적용 범위에 따라 쓴다.
 - `ROADMAP.md` §미결정 사항 중 이 feature가 정해야 하는 항목은 쓰기 전에 사용자에게 묻는다.
 - 조사하다 새로 발견한 문제·위험은 본문 대신 승인 전 확인에 질문으로 올린다.
 
 ## spec.md 구조
 ```markdown
 # <feature-name> 명세
-
-> 요구 문장은 ~/.claude/rules/requirement-language.md를 따른다.
 
 ## 승인 전 확인
 - <사용자 판단이 필요한 질문>. 관련 본문: §N
@@ -48,7 +45,7 @@ Feature name: $ARGUMENTS
 <이번에 하지 않는 것>
 
 ## 5. 완료 조건
-1. <주어>는 <조건>에서 <사용자·호출자·운영 지표가 확인할 수 있는 동작>을 **반드시 ~해야 한다** | **절대 ~해서는 안 된다**.
+1. <주어>는 <조건>에서 <사용자·호출자·운영 지표가 확인할 수 있는 동작>을 ~한다 | ~하지 않는다.
    - <같은 조건을 이루는 세부 요구, 한 줄에 요구 하나>
 ```
 - 입력 맥락은 없으면 뺀다.
@@ -75,4 +72,4 @@ Feature name: $ARGUMENTS
 - <yyyy-MM-dd>: SPEC 작성
 ```
 
-다음 단계는 `/design-init <feature-dir>`이다.
+다음 단계는 `/design-init <feature-dir>`이고, 설계로 정할 것이 없으면 `/implement-init <feature-dir>`이다.

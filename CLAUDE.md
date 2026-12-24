@@ -32,8 +32,6 @@
 - `Explore`는 `model: sonnet`으로 띄운다.
 
 ## phase 제어
-- 바꾸면 기존 사용처가 깨지는 외부 계약이나 모듈 경계를 정해야 하거나 Task 여러 개로 나눌 만큼 크면, 코드를 쓰기 전에 Phased를 권하고 사용자가 고르게 한다.
-  시작은 `/spec-init`이고, 프로젝트 루트 문서(`~/.claude/commands/project-init.md` §산출 경로)가 하나도 없으면 `/project-init`이다.
 - `/spec-init`·`/design-init`·`/implement-init`은 사용자가 요청하거나 허락했을 때만 부른다.
 
 ## 문서화

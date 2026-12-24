@@ -11,7 +11,6 @@ Feature directory: $ARGUMENTS
 - main은 spec.md 승인 전 확인에 `(보류)`가 아닌 항목이 남아 있으면 사용자에게 묻고, 없으면 analyzer agent에 맡긴다.
 - design.md가 이미 있으면 `~/.claude/rules/feature-docs.md` §재작성 시 승인 취소를 따른다.
 - analyzer는 spec.md를 전부 읽고, spec.md §1 `입력 맥락`에 적힌 곳부터 코드를 조사하며, 요구사항을 더하거나 약하게 바꾸지 않는다.
-- 요구 문장은 `~/.claude/rules/requirement-language.md` §적용 범위에 따라 쓴다.
 - spec.md §5는 옮기지 않고 조건마다 본문에서 `SPEC §5.N`으로 연결하며, 대화 내용 없이 spec.md와 design.md만 읽고도 implement.md를 만들 수 있게 쓴다.
 - analyzer는 아래 경우 쓰지 않고 main에 돌려주며, main이 사용자에게 묻는다.
   - spec.md 안에 설계에 영향을 주는 모순이 있다.
@@ -23,8 +22,6 @@ Feature directory: $ARGUMENTS
 ## design.md 구조
 ```markdown
 # <feature-name> 설계
-
-> 요구 문장은 ~/.claude/rules/requirement-language.md를 따른다.
 
 ## 승인 전 확인
 - <채택안이 의도와 맞는지 묻는 질문>. 관련 본문: §N
