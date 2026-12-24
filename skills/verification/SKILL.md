@@ -44,7 +44,7 @@ description: >-
    - 직전 `implement`의 접근 이탈마다 원래 방식이 지키던 성질이 유지되는가.
 4. Phased에서는 이 Task를 `[x]`로 바꾸면 매핑된 Task가 모두 `[x]`가 되는 `SPEC §5.N`마다, 매핑된 Task들의 변경을 합쳐 그 조건이 성립하는지 본다.
    - `성립` / `불성립`(→ `correctness`) / `미확인` 중 하나로 적는다.
-   - 성립하지 않는 문장이 매핑된 Task의 목적·검증 조건 어디에도 없으면 reject하지 않고 `매핑 누락`으로 적는다.
+   - 성립하지 않는 문장이 매핑된 Task의 목적·검증 조건 어디에도 없으면 reject하지 않고, 맡은 Task가 없다고 밝혀 `미확인`으로 적는다.
 5. Phased에서 마지막 Task이면, 이 feature의 Task들이 바꾸거나 만든 코드와 design.md §4가 건드리는 기존 모듈의 현재 코드 전체에서 design.md의 지켜야 할 결정과 spec.md §3 제약이 지켜지는지, 같은 판정 로직이 여러 Task의 코드에 흩어지지 않았는지 본다.
    - 여기서 찾은 문제는 넘긴 변경 범위 밖이어도 `문제`에 적고, 다른 Task가 만든 것이면 `원인 Task`를 단다.
    - 흩어진 판정이 실제로 들어오는 입력 범위에서 다른 결과를 내면 `correctness`, 같은 결과를 내면 `남은 지적`으로 적는다.
@@ -54,7 +54,7 @@ description: >-
 1. 판정: `approved` | `rejected`
 2. 대상: task-<nnn>: <제목> | <요청 인용>
 3. 완료되는 요구사항
-   - SPEC §5.<N>: `성립` | `불성립` | `미확인` | `매핑 누락` — <근거>
+   - SPEC §5.<N>: `성립` | `불성립` | `미확인` — <근거>
 4. 문제
    - 분류: `correctness` | `design/scope` | `evidence`
    - 수정 소유 단계: `implement` | `implement-init` | `design-init` | `spec-init`
