@@ -8,7 +8,7 @@ paths:
 - 한국어로 쓰고, 한 줄에 한 문장을 쓴다.
 - 요구사항이 바뀌면 spec.md → design.md → implement.md 순서로 고친다.
 - spec.md·design.md에서 다음 단계 문서가 근거로 삼는 내용은 main이 바뀌는 곳만 고치거나(근거 수정) 그 문서의 command(`/spec-init`·`/design-init`)로 다시 쓴다.
-- 근거 수정을 하면 main이 고친 문장과 그 문장을 참조하는 곳이 서로, 그리고 코드와 맞는지만 확인하고, 맞으면 §작성 후 검토를 통과한 것으로 본다.
+- 근거 수정을 하면 main이 고친 문장과 그 문장을 참조하는 곳이 서로, 그리고 코드와 맞는지만 확인한다.
 - 그 밖의 수정은 main이 필요한 부분만 고치고, Task 항목은 `/implement-init` 재작성에서만 지운다.
 - Task의 목적·검증 조건은 사용자 답을 받아 main이 고치고 `- 검증 조건 변경: <yyyy-MM-dd> <바꾼 점> — <이유>`를 남긴다.
 - spec.md §5의 `[철회]` 조건은 design.md 연결, Task 매핑, verify 판정 대상에서 뺀다.

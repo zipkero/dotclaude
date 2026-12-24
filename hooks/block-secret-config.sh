@@ -21,7 +21,7 @@ text=$(printf '%s' "$text" | tr -d '\r')
 block() {
   {
     echo "차단: $1"
-    echo "키 구조만 필요하면 단독 명령으로 실행한다: sh ~/.claude/hooks/config-keys.sh <파일>  또는  sh ~/.claude/hooks/config-keys.sh <저장소> <ref>:<경로>"
+    echo "JSON·.config 파일의 키 구조만 필요하면 단독 명령으로 실행한다: sh ~/.claude/hooks/config-keys.sh <파일>  또는  sh ~/.claude/hooks/config-keys.sh <저장소> <ref>:<경로>"
     echo "값이 필요하면 우회하지 말고 사용자에게 묻는다."
   } >&2
   exit 2

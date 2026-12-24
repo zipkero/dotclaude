@@ -41,7 +41,7 @@ Claude Code 개인 설정 저장소.
 | `skills/commit-push` | 스테이징·커밋·푸시 |
 | `rules/` | `paths`에 맞는 파일을 다룰 때 읽는 언어별·문서별 기준 |
 | `hooks/block-secret-config.sh` | 비밀값이 든 설정 파일의 내용을 출력할 수 있는 도구 호출을 막는 `PreToolUse` hook(등록은 §기계별 설정) |
-| `hooks/config-keys.sh` | 위 hook이 막는 파일에서 값을 가리고 키 구조만 출력하는 스크립트 |
+| `hooks/config-keys.sh` | JSON·`.config` 파일에서 값을 가리고 키 구조만 출력하는 스크립트 |
 | `tools/diff-suspects.sh` | verify가 diff에서 실패를 가리거나 테스트 입력에서만 다르게 동작하는 변경일 수 있는 줄(종류는 스크립트 머리 주석)을 찾는 스크립트 |
 | `hooks/block-secret-config.test.sh` · `tools/diff-suspects.test.sh` | 위 hook과 스크립트의 회귀 테스트(`sh <파일>`로 돌리고, 실패하면 exit 1) |
 | `tools/measure/` | `config-review` 적용 전후 판을 Docker 컨테이너에서 돌리는 측정 도구(토큰은 §기계별 설정)와, 판 폴더·실사용 세션 기록의 verifier·doc-reviewer 판정 집계(`review_stats.py`) |
