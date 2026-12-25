@@ -13,7 +13,6 @@ Claude Code 개인 설정 저장소.
 
 ## 흐름
 - **Phased**: `/spec-init → (/design-init) → /implement-init → (implement → verification)×Task → 마무리 검증 → 커밋`
-  판정은 언제나 verifier가 하며, Task마다 그 변경만 보고 feature 전체는 마지막에 한 번 본다.
   문서 단계는 slash command, `implement`·`verification`은 자연어로 부르고, 남은 Task는 `/implement-loop`로 이어서 돌릴 수 있다.
   각 문서는 main이 대화에서 확정한 내용과 어긋나는지 보고, doc-reviewer 검토는 사용자가 요청할 때만 한다.
   새 프로젝트는 먼저 `/project-init`으로 루트 문서와 마일스톤을 만든다.
@@ -54,9 +53,6 @@ Claude Code 개인 설정 저장소.
 - `.gitignore`는 허용 목록 방식이며 `features/`, 세션 데이터, credential, 기계마다 다른 `settings.json`은 추적하지 않는다.
 - 외부 시스템 호출 범위는 각 프로젝트 `CLAUDE.md`의 `## 검증 환경`에 적는다.
 - verify가 판정에 쓴 응답 원본은 main checkout 루트의 `.evidence/`에 남기고 `.git/info/exclude`로 커밋에서 빼며, 자동으로 지워지지 않는다.
-
-## 설정 점검
-`/config-review`는 줄일 것을 찾아 제안하며, 남길 장치의 기준과 이미 정한 결정은 `commands/config-review.md`에 둔다.
 
 ## 기계별 설정
 `settings.json`과 토큰은 추적하지 않으므로, 새 기계에서 아래를 한 번 한다.
