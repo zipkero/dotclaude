@@ -1,5 +1,5 @@
 ---
-description: Create implement.md (execution checklist with per-Task verification criteria) under features/[feature-dir]/ from spec.md and, if present, design.md
+description: Create implement.md (execution checklist with per-Task verification criteria) under features/[feature-dir]/ from spec.md and, if present, design.md, when the feature spans sessions or needs checkpoints along the way
 argument-hint: "<feature-dir>"
 ---
 

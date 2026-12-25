@@ -1,5 +1,5 @@
 ---
-description: Create design.md (design decisions) under features/[feature-dir]/ from spec.md, when the feature has design choices to settle
+description: Create design.md (design decisions) under features/[feature-dir]/ from spec.md, when the feature has decisions that are expensive to change later, such as module boundaries, storage formats, or external contracts
 argument-hint: "<feature-dir>"
 ---
 

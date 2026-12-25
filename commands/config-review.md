@@ -38,10 +38,12 @@ main이 `~/.claude`의 추적 파일(인자가 있으면 그 대상과 서로 �
 
 ## 정한 결정
 사용자가 정한 것이며 다시 제안하지 않는다.
-- 흐름은 spec → design(필요할 때만) → implement → verify이고, `design.md`·`implement.md`는 analyzer가 쓴다.
-- verify는 Task마다 별도 agent가 그 변경만 보고, feature 전체 판정과 커밋은 모든 Task가 끝난 뒤 한 번 한다.
+- 흐름은 spec → 구현 → verify이고, 요구사항은 모두 `spec.md`에 둔다.
+- `design.md`는 모듈 경계·저장 형식·외부 계약처럼 나중에 바꾸기 비싼 결정이 있을 때만, `implement.md`는 여러 세션에 걸치거나 중간에 확인할 지점이 필요할 때만 둔다.
+- `design.md`·`implement.md`는 analyzer가 쓰고, Phased 구현은 Task 하나든 feature 전체든 implementer가 한다.
+- verify는 별도 agent가 하고, Task가 있으면 Task마다 그 변경만 보며, feature 전체 판정과 커밋은 구현이 모두 끝난 뒤 한 번 한다.
 - 테스트를 세는 단위는 Task가 아니라 `SPEC §5` 조건이다.
 - 외부 시스템 응답 원본은 main checkout 루트의 `.evidence/`에 둔다.
 - 문서 자동 검토는 두지 않고, `doc-reviewer`는 사용자가 요청할 때만 쓴다.
-- 같은 Task를 두 번째로 다시 구현하기 전의 원인 분석은 실사용에서 효과를 보고 유지할지 정한다.
+- 같은 Task나 feature 전체를 두 번째로 다시 구현하기 전의 원인 분석은 실사용에서 효과를 보고 유지할지 정한다.
 - `commit-push`는 기본 브랜치에서 커밋할지 정하지 않는다.

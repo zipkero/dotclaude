@@ -4,16 +4,17 @@ Claude Code 개인 설정 저장소.
 늘 지키는 규칙은 `CLAUDE.md`에, 단계별 절차는 각 command·skill에 두고, 이 README는 구조·의도와 운영·기계별 설정만 설명한다.
 
 ## 의도
-- 작업을 검증할 수 있는 단위로 쪼개고, 단위마다 근거를 보고 완료를 판정해 문서에 남긴다.
+- 완료 조건을 먼저 정하고, 구현과 따로 근거를 보고 완료를 판정해 문서에 남긴다.
   세션이 바뀌어도 이어서 할 수 있고, 나중에 다른 사람이 확인할 수 있게 하려는 것이다.
-- `features/<feature-dir>/`의 `spec.md`(완료 조건) → `design.md`(설계, 필요할 때만) → `implement.md`(Task와 검증 조건)가 단계 사이를 잇고, 다음 단계는 대화가 아니라 이 문서들을 읽는다.
+- `features/<feature-dir>/`의 `spec.md`(완료 조건) → `design.md`(설계, 모듈 경계·저장 형식·외부 계약처럼 나중에 바꾸기 비싼 결정이 있을 때만) → `implement.md`(Task와 검증 조건, 여러 세션에 걸치거나 중간에 확인할 지점이 필요할 때만)가 단계 사이를 잇고, 다음 단계는 대화가 아니라 이 문서들을 읽는다.
 - 프로젝트 `docs/`는 지금 유효한 결정만 고쳐 쓰고, 결정의 이력은 git과 결정이 가리키는 `features/` 문서에 맡긴다(`rules/project-docs.md`).
 - Task의 `[x]`는 verify 승인을 뜻하고, feature는 마무리 검증이 승인되면 한 번 커밋하며, reject는 `/implement-loop`가 아니면 사용자가 판단한다.
 - skill은 방법, agent는 대화 맥락 없이 문서와 코드만으로 일하고 판단하게 하려고 따로 떼어 맡기는 실행자, command는 산출물 형식과 사용자가 직접 부르는 절차다(`rules/claude-config-authoring.md`).
 
 ## 흐름
-- **Phased**: `/spec-init → (/design-init) → /implement-init → (implement → verification)×Task → 마무리 검증 → 커밋`
-  문서 단계는 slash command, `implement`·`verification`은 자연어로 부르고, 남은 Task는 `/implement-loop`로 이어서 돌릴 수 있다.
+- **Phased**: `/spec-init → (/design-init) → implement → 마무리 검증 → 커밋`
+  큰 작업은 구현 앞에 `/implement-init`을 두고 `(implement → verification)×Task`로 나눈다.
+  문서 단계는 slash command, `implement`·`verification`은 자연어로 부르고, `/implement-loop`는 구현부터 커밋까지 이어서 돌린다.
   각 문서는 main이 대화에서 확정한 내용과 어긋나는지 보고, doc-reviewer 검토는 사용자가 요청할 때만 한다.
   새 프로젝트는 먼저 `/project-init`으로 루트 문서와 마일스톤을 만든다.
 - **Per-Request**: `prompt → implement`, `verification`은 사용자가 요청할 때 부르고 feature 문서는 만들지 않는다.
@@ -30,7 +31,7 @@ Claude Code 개인 설정 저장소.
 | `agents/config-reviewer.md` | `config-review` 제안을 대화 맥락 없이 판정 |
 | `commands/project-init.md` | 루트 `README.md`·`ROADMAP.md`·`docs/product.md`·`docs/design.md` 생성 |
 | `commands/spec-init.md` · `design-init.md` · `implement-init.md` | feature 문서 생성 |
-| `commands/implement-loop.md` | 남은 Task 반복 실행 |
+| `commands/implement-loop.md` | 구현·검증을 커밋까지 이어서 실행 |
 | `commands/config-review.md` | 전역 설정 점검 |
 | `commands/cross-analyze.md` | N개 agent 교차검증 분석 |
 | `commands/context-save.md` · `context-restore.md` | `CONTEXT.md` 저장·복원 |

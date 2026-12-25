@@ -1,13 +1,14 @@
 ---
 name: implement
 description: >-
-  Execute the next Task from features/[feature-dir]/implement.md. For Per-Request prompts without a feature directory, execute the requested change
-  directly.
+  Execute the next Task from features/[feature-dir]/implement.md, or the whole feature when it has no implement.md. For Per-Request prompts
+  without a feature directory, execute the requested change directly.
 ---
 
 ## 컨텍스트 로딩
 - 사용자나 위임 프롬프트가 feature·Task를 짚었거나 이 대화에서 다루던 feature(활성 feature)를 이어 가면 Phased, 그 밖에는 Per-Request다.
-- Phased는 짚은 Task, 없으면 첫 `[ ]` Task 하나를 그 feature의 문서를 기준으로 구현하고, main은 이를 implementer agent에 맡긴다.
+- Phased는 그 feature의 문서를 기준으로 구현하고, main은 이를 implementer agent에 맡긴다.
+  - implement.md가 있으면 짚은 Task나 첫 `[ ]` Task 하나를, 없으면 feature 전체를 한 번에 구현한다.
 - Per-Request는 main이 요청한 변경을 직접 구현하고 `features/`를 만들지 않는다.
 
 ## 멈출 때
@@ -19,7 +20,7 @@ description: >-
 
 ## 지킬 것
 - 범위 밖에서 찾은 문제는 고치지 않고 알린다.
-- `결과`나 요청한 동작을 확인하는 테스트를 남기고, 고친 버그에는 회귀 테스트를 더한다.
+- `결과`·`SPEC §5`나 요청한 동작을 확인하는 테스트를 남기고, 고친 버그에는 회귀 테스트를 더한다.
 - 남아 있는 동작을 검사하던 테스트를 빼거나, 그 동작이 틀려도 통과하게 바꾸지 않는다.
 - 프로젝트 검증 명령(프로젝트 `CLAUDE.md`, 루트 `README.md`, CI 설정에 있는 것)과 바뀐 범위의 테스트를 돌린다.
 - Phased에서는 커밋하지 않는다.
