@@ -8,11 +8,12 @@ Claude Code 개인 설정 저장소.
   세션이 바뀌어도 이어서 할 수 있고, 나중에 다른 사람이 확인할 수 있게 하려는 것이다.
 - `features/<feature-dir>/`의 `spec.md`(완료 조건) → `design.md`(설계, 필요할 때만) → `implement.md`(Task와 검증 조건)가 단계 사이를 잇고, 다음 단계는 대화가 아니라 이 문서들을 읽는다.
 - 프로젝트 `docs/`는 지금 유효한 결정만 고쳐 쓰고, 결정의 이력은 git과 결정이 가리키는 `features/` 문서에 맡긴다(`rules/project-docs.md`).
-- feature README의 SPEC·DESIGN `[x]`는 문서 작성, Task의 `[x]`는 verify 승인, IMPLEMENT `[x]`는 모든 Task 승인과 `미확인` 해소를 뜻하고, reject는 `/implement-loop`가 아니면 사용자가 판단한다.
+- Task의 `[x]`는 verify 승인을 뜻하고, feature는 마무리 검증이 승인되면 한 번 커밋하며, reject는 `/implement-loop`가 아니면 사용자가 판단한다.
 - skill은 방법, agent는 대화 맥락 없이 문서와 코드만으로 일하고 판단하게 하려고 따로 떼어 맡기는 실행자, command는 산출물 형식과 사용자가 직접 부르는 절차다(`rules/claude-config-authoring.md`).
 
 ## 흐름
-- **Phased**: `/spec-init → (/design-init) → /implement-init → implement → verification`
+- **Phased**: `/spec-init → (/design-init) → /implement-init → (implement → verification)×Task → 마무리 검증 → 커밋`
+  판정은 언제나 verifier가 하며, Task마다 그 변경만 보고 feature 전체는 마지막에 한 번 본다.
   문서 단계는 slash command, `implement`·`verification`은 자연어로 부르고, 남은 Task는 `/implement-loop`로 이어서 돌릴 수 있다.
   각 문서는 main이 대화에서 확정한 내용과 어긋나는지 보고, doc-reviewer 검토는 사용자가 요청할 때만 한다.
   새 프로젝트는 먼저 `/project-init`으로 루트 문서와 마일스톤을 만든다.
@@ -37,7 +38,7 @@ Claude Code 개인 설정 저장소.
 | `commands/explain.md` | 개념·쓰임·설계 판단 설명 |
 | `skills/analyze` | 원인 분석·선택지 비교 |
 | `skills/grill-me` | 작업의 빈 곳·문제점을 질문으로 짚어 사용자와 결정을 맞추기 |
-| `skills/implement` · `verification` | 구현 / 판정(`main.md`는 위임과 판정 뒤 기록, `evidence.md`는 외부 호출 응답 저장) |
+| `skills/implement` · `verification` | 구현 / 판정과 feature 커밋 |
 | `skills/commit-push` | 스테이징·커밋·푸시 |
 | `rules/` | `paths`에 맞는 파일을 다룰 때 읽는 언어별·문서별 기준 |
 | `hooks/block-secret-config.sh` | 비밀값이 든 설정 파일의 내용을 출력할 수 있는 도구 호출을 막는 `PreToolUse` hook(등록은 §기계별 설정) |
@@ -55,19 +56,7 @@ Claude Code 개인 설정 저장소.
 - verify가 판정에 쓴 응답 원본은 main checkout 루트의 `.evidence/`에 남기고 `.git/info/exclude`로 커밋에서 빼며, 자동으로 지워지지 않는다.
 
 ## 설정 점검
-`/config-review`는 아래 영역을 순서대로 하나씩 인자로 넘겨 돌린다.
-영역은 §흐름의 단계 순서로 묶었고, 영역 경계를 넘는 참조는 `config-review`가 대상과 참조를 주고받는 파일까지 함께 읽어 다룬다.
-
-| 순서 | 영역 | 인자 |
-|---|---|---|
-| 1 | 문서 단계(`/project-init` → `/spec-init` → `/design-init` → `/implement-init`) | `commands/project-init.md commands/spec-init.md commands/design-init.md commands/implement-init.md rules/project-docs.md rules/feature-docs.md agents/analyzer.md agents/doc-reviewer.md` |
-| 2 | 실행 단계(implement → verification → 커밋, `/implement-loop`) | `skills/implement skills/verification skills/commit-push agents/implementer.md agents/verifier.md commands/implement-loop.md rules/code-common.md rules/go.md rules/csharp.md rules/rust.md tools/diff-suspects.sh tools/diff-suspects.test.sh` |
-| 3 | 세션 이어가기·분석 | `commands/context-save.md commands/context-restore.md commands/cross-analyze.md commands/explain.md skills/analyze skills/grill-me` |
-| 4 | 설정 관리 | `CLAUDE.md rules/claude-config-authoring.md commands/config-review.md agents/config-reviewer.md hooks tools/measure README.md` |
-
-- 앞 영역에서 고친 내용이 뒤 영역의 비교 기준이 되고, `README.md`는 앞 영역의 변경을 반영하도록 마지막에 본다.
-- `CLAUDE.md`는 다른 영역에서도 비교 대상으로 함께 읽힌다.
-- 파일을 더하거나 옮기면 이 표도 고친다.
+`/config-review`는 줄일 것을 찾아 제안하며, 남길 장치의 기준과 이미 정한 결정은 `commands/config-review.md`에 둔다.
 
 ## 기계별 설정
 `settings.json`과 토큰은 추적하지 않으므로, 새 기계에서 아래를 한 번 한다.
