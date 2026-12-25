@@ -130,4 +130,11 @@ fi
 if has "$reader"; then
   has "$broad" && block "*.json·*.config를 묶어서 출력하면 비밀값이 든 설정 파일이 섞일 수 있다. 파일을 하나씩 지정한다."
 fi
+
+# 폴더째 검색하면 비밀 파일 이름이 명령에 드러나지 않으므로, 확장자로 좁히거나 이름·개수만 낼 때만 통과시킨다.
+sweep='(^|[;|&(])[[:space:]]*[ef]?grep([[:space:]]+-[^[:space:]]+)*[[:space:]]+(-[[:alnum:]]*[rR][[:alnum:]]*|--recursive)([[:space:]]|$)|(^|[;&(])[[:space:]]*rg[[:space:]]'
+narrow='(--include[= ]|--glob[= ]|-g ?)["'"'"']?\*\.[[:alnum:]{]|[[:space:]](-[[:alnum:]]*[lLcq][[:alnum:]]*|--files[a-z-]*|--count|--quiet)([[:space:]]|$)'
+if [ "$tool" = Bash ] && printf '%s\n' "$text" | grep -E -e "$sweep" | grep -Evq -e "$narrow"; then
+  block "폴더째 검색하면 비밀값이 든 설정 파일의 내용이 섞여 나올 수 있다. 확장자로 좁히거나(grep -r --include='*.go', rg -g '*.go') 파일 이름만 내거나(-l) git grep을 쓴다."
+fi
 exit 0

@@ -36,7 +36,7 @@ t 0 Read /a/.env.example
 t 0 Read /a/package.json
 t 0 Bash 'cat .env.example'
 t 0 Bash 'cat .env.production.sample'
-t 0 Bash 'grep -rn process.env.PORT src'
+t 0 Bash 'grep -n process.env.PORT src/a.js'
 
 # 나열하지 않은 명령으로 읽기
 t 2 Bash 'nl .env'
@@ -88,6 +88,18 @@ t 0 Bash 'python -c "load(config)"'
 t 0 Bash 'jq "{config,name}" package.json'
 t 0 Bash 'cat *.jsonl'
 t 0 Bash 'ls *.json'
+
+# 폴더째 검색
+t 2 Bash 'grep -r TOKEN .'
+t 2 Bash 'cd app && grep -n -R -C3 TOKEN src | head'
+t 2 Bash 'x=$(grep --recursive TOKEN .)'
+t 2 Bash 'rg TOKEN src'
+t 0 Bash "grep -rn --include='*.go' TOKEN ."
+t 0 Bash 'grep -rln TOKEN .'
+t 0 Bash "rg -g '*.go' TOKEN"
+t 0 Bash 'git grep -n TOKEN'
+t 0 Bash 'npm test | rg FAIL'
+t 0 Bash 'ps aux | grep -i server'
 
 # heredoc으로 넘긴 커밋 메시지
 q="'"
