@@ -7,7 +7,7 @@ description: >-
 
 ## 컨텍스트 로딩
 - 사용자나 위임 프롬프트가 feature·Task를 짚었거나 이 대화에서 다루던 feature(활성 feature)를 이어 가면 Phased, 그 밖에는 Per-Request다.
-- Phased는 그 feature의 문서를 기준으로 구현하고, main은 이를 implementer agent에 맡긴다.
+- Phased는 그 feature의 문서를 기준으로 구현하고, main은 그 문서를 읽고 `시작` 줄(`~/.claude/rules/feature-docs.md`)을 적은 뒤 이를 implementer agent에 맡긴다.
   - implement.md가 있으면 짚은 Task나 첫 `[ ]` Task 하나를, 없으면 feature 전체를 한 번에 구현한다.
 - Per-Request는 main이 요청한 변경을 직접 구현하고 `features/`를 만들지 않는다.
 
