@@ -6,7 +6,7 @@ Claude Code 개인 설정 저장소.
 ## 의도
 - 완료 조건을 먼저 정하고, 구현과 따로 근거를 보고 완료를 판정해 문서에 남긴다.
   세션이 바뀌어도 이어서 할 수 있고, 나중에 다른 사람이 확인할 수 있게 하려는 것이다.
-- `features/<feature-dir>/`의 `spec.md`(완료 조건) → `design.md`(설계, 모듈 경계·저장 형식·외부 계약처럼 나중에 바꾸기 비싼 결정이 있을 때만) → `implement.md`(Task와 검증 조건, 한 번에 구현하고 검증하기에 너무 크고 feature를 쪼갤 수도 없거나, 사용자가 중간 결과를 보고 다음을 정해야 할 때만)가 단계 사이를 잇고, 다음 단계는 대화가 아니라 이 문서들을 읽는다.
+- `features/<feature-dir>/`의 `spec.md`(완료 조건) → `design.md`(설계, 선택) → `implement.md`(Task와 검증 조건, 선택)가 단계 사이를 잇고, 다음 단계는 대화가 아니라 이 문서들을 읽는다.
 - 프로젝트 `docs/`는 지금 유효한 결정만 고쳐 쓰고, 결정의 이력은 git과 결정이 가리키는 `features/` 문서에 맡긴다(`rules/project-docs.md`).
 - Task의 `[x]`는 verify 승인을 뜻하고, feature는 마무리 검증이 승인되면 한 번 커밋하며, reject는 `/implement-loop`가 아니면 사용자가 판단한다.
 - skill은 방법, agent는 대화 맥락 없이 문서와 코드만으로 일하고 판단하게 하려고 따로 떼어 맡기는 실행자, command는 산출물 형식과 사용자가 직접 부르는 절차다(`rules/claude-config-authoring.md`).
@@ -17,7 +17,7 @@ Claude Code 개인 설정 저장소.
   문서 단계는 slash command, `implement`·`verification`은 자연어로 부르고, `/implement-loop`는 구현부터 커밋까지 이어서 돌린다.
   각 문서는 main이 대화에서 확정한 내용과 어긋나는지 보고, doc-reviewer 검토는 사용자가 요청할 때만 한다.
   새 프로젝트는 먼저 `/project-init`으로 루트 문서와 마일스톤을 만든다.
-- **Per-Request**: `prompt → implement`, `verification`은 사용자가 요청할 때 부르고 feature 문서는 만들지 않는다.
+- **Per-Request**: main이 바로 구현하고, `verification`은 사용자가 요청할 때 부르며 feature 문서는 만들지 않는다.
 - Phased는 사용자가 command를 부를 때 시작하고, 지금 어느 쪽인지는 `implement` skill §컨텍스트 로딩이 정하며, `analyze`·`/explain`·`/grill-me`는 어디서든 부른다.
 
 ## 구조
@@ -45,7 +45,7 @@ Claude Code 개인 설정 저장소.
 | `hooks/config-keys.sh` | JSON·`.config` 파일에서 값을 가리고 키 구조만 출력하는 스크립트 |
 | `tools/diff-suspects.sh` | verify가 diff에서 실패를 가리거나 테스트 입력에서만 다르게 동작하는 변경일 수 있는 줄(종류는 스크립트 머리 주석)을 찾는 스크립트 |
 | `hooks/block-secret-config.test.sh` · `tools/diff-suspects.test.sh` | 위 hook과 스크립트의 회귀 테스트(`sh <파일>`로 돌리고, 실패하면 exit 1) |
-| `tools/measure/` | `config-review` 적용 전후 판을 Docker 컨테이너에서 돌리는 측정 도구(토큰은 §기계별 설정)와, 판 폴더·실사용 세션 기록의 verifier·doc-reviewer 판정 집계(`review_stats.py`) |
+| `tools/measure/` | `config-review` 적용 전후 판과 설정 없는 판을 Docker 컨테이너에서 돌리는 측정 도구(토큰은 §기계별 설정)와, 판 폴더·실사용 세션 기록의 verifier·doc-reviewer 판정 집계(`review_stats.py`) |
 
 ## 운영 메모
 - `project-init`·`implement-loop`·`config-review`·`cross-analyze`·`explain`·`grill-me`는 `disable-model-invocation: true`라 사용자가 직접 부를 때만 돈다.

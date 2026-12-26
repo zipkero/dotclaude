@@ -1,7 +1,7 @@
 """usage: python3 summarize.py (Windows는 python) <run-dir>...
 
 run.sh가 만든 판마다 모든 턴을 더한 측정값과 main의 도구 호출 순서, 작업 트리 변경, 응답 앞부분을 출력한다.
-CLAUDE.md loaded가 False인 판은 설정 사본이 로드되지 않은 것이므로 버린다.
+설정을 넣은 판인데 CLAUDE.md loaded가 False면 설정 사본이 로드되지 않은 것이므로 버린다.
 """
 import collections
 import glob
