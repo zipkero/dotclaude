@@ -41,6 +41,7 @@ disable-model-invocation: true
 - [ROADMAP.md](./ROADMAP.md)
 - [docs/product.md](./docs/product.md)
 - [docs/design.md](./docs/design.md)
+- [docs/GLOSSARY.md](./docs/GLOSSARY.md)
 ```
 
 ## ROADMAP.md 구조

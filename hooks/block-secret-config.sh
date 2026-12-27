@@ -134,7 +134,35 @@ fi
 # 폴더째 검색하면 비밀 파일 이름이 명령에 드러나지 않으므로, 확장자로 좁히거나 이름·개수만 낼 때만 통과시킨다.
 sweep='(^|[;|&(])[[:space:]]*[ef]?grep([[:space:]]+-[^[:space:]]+)*[[:space:]]+(-[[:alnum:]]*[rR][[:alnum:]]*|--recursive)([[:space:]]|$)|(^|[;&(])[[:space:]]*rg[[:space:]]'
 narrow='(--include[= ]|--glob[= ]|-g ?)["'"'"']?\*\.[[:alnum:]{]|[[:space:]](-[[:alnum:]]*[lLcq][[:alnum:]]*|--files[a-z-]*|--count|--quiet)([[:space:]]|$)'
-if [ "$tool" = Bash ] && printf '%s\n' "$text" | grep -E -e "$sweep" | grep -Evq -e "$narrow"; then
+# 옆 명령의 옵션을 좁힌 것으로 잘못 보지 않도록 따옴표 밖의 구분자에서 나눠 명령마다 본다.
+# 파이프로 입력을 받는 rg는 폴더를 읽지 않으므로 앞의 |를 남겨 구별한다.
+if [ "$tool" = Bash ]; then
+  parts=$(printf '%s\n' "$text" | LC_ALL=C awk -v sq="'" '
+    { all = all $0 "\n" }
+    END {
+      n = length(all)
+      for (i = 1; i <= n; i++) {
+        c = substr(all, i, 1); two = substr(all, i, 2)
+        if (c == "\\" && quote != sq) { out = out two; i++; continue }
+        if (quote != "") {
+          if (c == quote) quote = ""
+        } else if (c == sq || c == "\"") {
+          quote = c
+        } else if (two == "&&" || two == "||") {
+          out = out "\n"; i++; continue
+        } else if (c == "|") {
+          out = out "\n|"
+          if (two == "|&") i++
+          continue
+        } else if (c ~ /[;()]/ || (c == "&" && two != "&>" && substr(all, i - 1, 1) !~ /[<>]/)) {
+          out = out "\n"; continue
+        }
+        out = out c
+      }
+      printf "%s", out
+    }') || unreadable "awk가 명령을 나누지 못했다."
+fi
+if [ "$tool" = Bash ] && printf '%s\n' "$parts" | grep -E -e "$sweep" | grep -Evq -e "$narrow"; then
   block "폴더째 검색하면 비밀값이 든 설정 파일의 내용이 섞여 나올 수 있다. 확장자로 좁히거나(grep -r --include='*.go', rg -g '*.go') 파일 이름만 내거나(-l) git grep을 쓴다."
 fi
 exit 0

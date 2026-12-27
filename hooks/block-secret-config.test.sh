@@ -94,7 +94,19 @@ t 2 Bash 'grep -r TOKEN .'
 t 2 Bash 'cd app && grep -n -R -C3 TOKEN src | head'
 t 2 Bash 'x=$(grep --recursive TOKEN .)'
 t 2 Bash 'rg TOKEN src'
+t 2 Bash "grep -r --include='*.go' TOKEN . && grep -r TOKEN ."
+t 2 Bash "rg -g '*.go' TOKEN ; rg TOKEN ."
+t 2 Bash "grep -r --include='*.go' TOKEN . | grep -r TOKEN ."
+t 2 Bash 'ls -l && grep -r TOKEN .'
+t 2 Bash 'ls -l & grep -r TOKEN .'
+t 2 Bash 'ls -l || rg TOKEN .'
+t 2 Bash 'grep -r TOKEN . | grep -c x'
+t 2 Bash 'echo "$(grep -r TOKEN .)" | grep -c x'
+t 2 Bash 'ls -l $(grep -r TOKEN .)'
 t 0 Bash "grep -rn --include='*.go' TOKEN ."
+t 0 Bash "grep -r 'a|b;c&d' --include='*.go' ."
+t 0 Bash "grep -r TOKEN . 2>&1 --include='*.go' | head"
+t 0 Bash 'npm test |& rg FAIL'
 t 0 Bash 'grep -rln TOKEN .'
 t 0 Bash "rg -g '*.go' TOKEN"
 t 0 Bash 'git grep -n TOKEN'
