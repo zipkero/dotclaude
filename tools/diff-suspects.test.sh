@@ -62,5 +62,10 @@ total=$((total + 1))
 if sh "$script" no-such-commit >/dev/null 2>&1; then rc=0; else rc=$?; fi
 [ "$rc" = 2 ] || { failed=$((failed + 1)); echo "FAIL: 없는 커밋인데 exit $rc"; }
 
+# 커밋이 없던 저장소의 시작점
+total=$((total + 1))
+if sh "$script" "$(git hash-object -t tree -w /dev/null)" >/dev/null 2>&1; then rc=0; else rc=$?; fi
+[ "$rc" = 0 ] || { failed=$((failed + 1)); echo "FAIL: 빈 트리인데 exit $rc"; }
+
 echo "$total개 중 $failed개 실패"
 [ "$failed" = 0 ]

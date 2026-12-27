@@ -2,7 +2,7 @@
 # usage: sh diff-suspects.sh [<base>]
 # <base>(없으면 HEAD)부터 작업 트리까지와 추적 안 된 파일의 diff에서,
 # 실패를 가리거나 테스트 입력에서만 다르게 동작하는 변경일 수 있는 줄을 한 줄에 하나씩 낸다.
-# 출력: <종류>\t<파일>:<줄>\t<줄 내용>  (찾은 게 없으면 stderr로 알림, <base>가 커밋이 아니거나 diff를 끝까지 읽지 못하면 exit 2)
+# 출력: <종류>\t<파일>:<줄>\t<줄 내용>  (찾은 게 없으면 stderr로 알림, <base>가 커밋이나 트리가 아니거나 diff를 끝까지 읽지 못하면 exit 2)
 #   suppress      운영 파일에 더한 lint·타입·커버리지 억제
 #   test-env      운영 파일에 더한 테스트 환경 판별
 #   swallow       운영 파일에 더한 빈 에러 처리(주석만 있는 것 포함, 여러 줄이면 시작 줄)
@@ -14,7 +14,7 @@
 #   literal       운영 파일에 더한 리터럴이 같은 diff의 테스트 파일에도 있음
 set -eu
 base=${1:-HEAD}
-git rev-parse -q --verify "$base^{commit}" >/dev/null || { echo "diff-suspects: bad base '$base'" >&2; exit 2; }
+git rev-parse -q --verify "$base^{tree}" >/dev/null || { echo "diff-suspects: bad base '$base'" >&2; exit 2; }
 cd "$(git rev-parse --show-toplevel)"
 
 {
