@@ -1,7 +1,7 @@
 ---
 description: >-
   Create the initial project documents for a project that has none — README.md, ROADMAP.md, docs/product.md,
-  docs/design.md — defining the target outcome, service completion criteria, and milestones
+  docs/design.md, and docs/GLOSSARY.md when terms are settled — defining the target outcome, service completion criteria, and milestones
 argument-hint: "[프로젝트명 또는 한 줄 설명]"
 disable-model-invocation: true
 ---
@@ -13,11 +13,11 @@ disable-model-invocation: true
 - 없으면 작업 디렉토리에서 가장 가까운 `CLAUDE.md`(`~/.claude/CLAUDE.md` 제외), VCS 루트, manifest 순서로 찾고, 셋 다 없으면 사용자에게 묻는다.
 
 ## 산출 경로
-- 루트의 `README.md`, `ROADMAP.md`, `docs/product.md`, `docs/design.md` 넷만 만들고, 하나라도 이미 있으면 아무것도 쓰지 않고 알린다.
+- 루트의 `README.md`, `ROADMAP.md`, `docs/product.md`, `docs/design.md`와, 뜻을 정한 용어가 있으면 `docs/GLOSSARY.md`를 만들고(`CLAUDE.md` 연결은 `~/.claude/rules/project-docs.md`를 따른다), 하나라도 이미 있으면 아무것도 쓰지 않고 알린다.
 
 ## 작성 규칙
 - 사실(기술, 명령어, 현재 동작)은 확인한 파일이나 실행 결과로만 적고, 채울 정보가 없는 양식 칸은 뺀다.
-- 사용자가 준 기존 문서(기획서·스펙 등)가 있으면 그 내용을 네 문서 중 맞는 곳에 옮긴다.
+- 사용자가 준 기존 문서(기획서·스펙 등)가 있으면 그 내용을 위 문서 중 맞는 곳에 옮긴다.
 - 작업 후보는 마일스톤에서 할 일을 이름만 적고, 체크박스·작업 순서·개별 작업의 완료 조건은 넣지 않는다.
 - `docs/product.md`에는 사용자 관점(대상 사용자, 핵심 흐름, 기능별 동작, 정책)의 확정된 내용만 담는다.
 - `docs/design.md`에는 `~/.claude/rules/project-docs.md`가 정한 기술 결정 중 확정된 것만 담는다.

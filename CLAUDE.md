@@ -35,4 +35,5 @@
 - `/spec-init`·`/design-init`·`/implement-init`은 사용자가 요청하거나 허락했을 때만 부른다.
 
 ## 문서화
+- 프로젝트 용어의 뜻이나 부를 이름을 사용자와 정하면, 요청이 없어도 그 프로젝트의 `docs/GLOSSARY.md`에 적고, 파일이 없으면 만든다.
 - 사용자가 feature 문서·저장소 문서가 아닌 노트·정리 문서를 따로 요청하면 `~/obsidian/CLAUDE.md`를 따라 `~/obsidian`에 쓴다.

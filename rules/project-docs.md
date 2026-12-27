@@ -15,4 +15,4 @@ paths:
 - 아직 구현하지 않은 결정은 앞에 `목표 (ROADMAP M<n>):`를 붙이고, 구현한 변경에서 지운다.
 - 한 영역을 작업할 때 다른 영역 내용까지 읽게 될 만큼 길어지면 모듈 경계 단위로 `docs/design/<영역>.md`로 나누고, `docs/design.md`에는 전체 구조와 영역별 한 단락과 링크만 남기며, 나눈 페이지는 `docs/design.md`의 일부로 본다.
 - `docs/GLOSSARY.md`에는 이 프로젝트에서 뜻을 정한 용어만 `- **<용어>**: <정의>. 쓰지 않는 말: <동의어>`로 적는다.
-- `docs/GLOSSARY.md`를 처음 만들면 프로젝트 `CLAUDE.md`에 `@docs/GLOSSARY.md`를 더한다.
+- `docs/GLOSSARY.md`를 처음 만들면 프로젝트 `CLAUDE.md`(없으면 만든다)에 `@docs/GLOSSARY.md`를 더한다.

@@ -29,7 +29,7 @@ Claude Code 개인 설정 저장소.
 | `agents/verifier.md` | verify 판정만 |
 | `agents/doc-reviewer.md` | 사용자가 요청하면 feature 문서를 대화 맥락 없이 검토 |
 | `agents/config-reviewer.md` | `config-review` 제안을 대화 맥락 없이 판정 |
-| `commands/project-init.md` | 루트 `README.md`·`ROADMAP.md`·`docs/product.md`·`docs/design.md` 생성 |
+| `commands/project-init.md` | 루트 `README.md`·`ROADMAP.md`·`docs/product.md`·`docs/design.md`(정한 용어가 있으면 `docs/GLOSSARY.md`도) 생성 |
 | `commands/spec-init.md` · `design-init.md` · `implement-init.md` | feature 문서 생성 |
 | `commands/implement-loop.md` | 구현·검증을 커밋까지 이어서 실행 |
 | `commands/config-review.md` | 전역 설정 점검 |
