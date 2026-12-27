@@ -45,11 +45,9 @@ Claude Code 개인 설정 저장소.
 | `hooks/config-keys.sh` | JSON·`.config` 파일에서 값을 가리고 키 구조만 출력하는 스크립트 |
 | `tools/diff-suspects.sh` | verify가 diff에서 실패를 가리거나 테스트 입력에서만 다르게 동작하는 변경일 수 있는 줄(종류는 스크립트 머리 주석)을 찾는 스크립트 |
 | `hooks/block-secret-config.test.sh` · `tools/diff-suspects.test.sh` | 위 hook과 스크립트의 회귀 테스트(`sh <파일>`로 돌리고, 실패하면 exit 1) |
-| `tools/measure/` | `config-review` 적용 전후 판과 설정 없는 판을 Docker 컨테이너에서 돌리는 측정 도구(토큰은 §기계별 설정)와, 판 폴더·실사용 세션 기록의 verifier·doc-reviewer 판정 집계(`review_stats.py`) |
+| `tools/measure/` | `config-review` 적용 전후 판과 설정 없는 판을 Docker 컨테이너에서 돌리는 측정 도구(토큰은 §기계별 설정) |
 
 ## 운영 메모
-- `project-init`·`implement-loop`·`config-review`·`cross-analyze`·`explain`·`grill-me`는 `disable-model-invocation: true`라 사용자가 직접 부를 때만 돈다.
-- `context-restore`·`cross-analyze`·`config-review`·`explain`은 `disallowed-tools`로 쓰기 도구를 막지만 Bash와 subagent에는 걸리지 않으므로 본문에도 적는다.
 - `rules/`는 작업 디렉토리 안 파일에만 걸리고, `paths` 외 필드는 무시되어 `paths` 대신 `globs`를 쓰면 항상 로드된다(공식 문서 memory §Rule frontmatter reference).
 - `.gitignore`는 허용 목록 방식이며 `features/`, 세션 데이터, credential, 기계마다 다른 `settings.json`은 추적하지 않는다.
 - 외부 시스템 호출 범위는 각 프로젝트 `CLAUDE.md`의 `## 검증 환경`에 적는다.
