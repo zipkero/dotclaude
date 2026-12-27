@@ -1,7 +1,7 @@
 ---
 description: >-
   Create the initial project documents for a project that has none — README.md, ROADMAP.md, docs/product.md,
-  docs/design.md, and docs/GLOSSARY.md when terms are settled — defining the target outcome, service completion criteria, and milestones
+  docs/design.md, docs/GLOSSARY.md — defining the target outcome, service completion criteria, and milestones
 argument-hint: "[프로젝트명 또는 한 줄 설명]"
 disable-model-invocation: true
 ---
@@ -13,7 +13,7 @@ disable-model-invocation: true
 - 없으면 작업 디렉토리에서 가장 가까운 `CLAUDE.md`(`~/.claude/CLAUDE.md` 제외), VCS 루트, manifest 순서로 찾고, 셋 다 없으면 사용자에게 묻는다.
 
 ## 산출 경로
-- 루트의 `README.md`, `ROADMAP.md`, `docs/product.md`, `docs/design.md`와, 뜻을 정한 용어가 있으면 `docs/GLOSSARY.md`를 만들고(`CLAUDE.md` 연결은 `~/.claude/rules/project-docs.md`를 따른다), 하나라도 이미 있으면 아무것도 쓰지 않고 알린다.
+- 루트의 `README.md`, `ROADMAP.md`, `docs/product.md`, `docs/design.md`, `docs/GLOSSARY.md`를 만들고(정한 용어가 없으면 `docs/GLOSSARY.md`는 제목만 쓰고, `CLAUDE.md` 연결은 `~/.claude/rules/project-docs.md`를 따른다), 하나라도 이미 있으면 아무것도 쓰지 않고 알린다.
 
 ## 작성 규칙
 - 사실(기술, 명령어, 현재 동작)은 확인한 파일이나 실행 결과로만 적고, 채울 정보가 없는 양식 칸은 뺀다.
