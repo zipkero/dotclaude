@@ -15,7 +15,7 @@ Claude Code 개인 설정 저장소.
 - **Phased**: `/spec-init → (/design-init) → implement → 마무리 검증 → 커밋`
   큰 작업은 구현 앞에 `/implement-init`을 두고 `(implement → verification)×Task`로 나눈다.
   문서 단계는 slash command, `implement`·`verification`은 자연어로 부르고, `/implement-loop`는 구현부터 커밋까지 이어서 돌린다.
-  각 문서는 main이 대화에서 확정한 내용과 어긋나는지 보고, doc-reviewer 검토는 사용자가 요청할 때만 한다.
+  각 문서는 main이 대화에서 확정한 내용과 대조해 사용자가 정하지 않은 요구사항은 확정받고 바꾸기 비싼 설계 결정은 알리며, doc-reviewer 검토는 사용자가 요청할 때만 한다.
   새 프로젝트는 먼저 `/project-init`으로 루트 문서와 마일스톤을 만든다.
 - **Per-Request**: main이 바로 구현하고, `verification`은 사용자가 요청할 때 부르며 feature 문서는 만들지 않는다.
 - Phased는 사용자가 command를 부를 때 시작하고, 지금 어느 쪽인지는 `implement` skill §컨텍스트 로딩이 정하며, `analyze`·`/explain`·`/grill-me`는 어디서든 부른다.
